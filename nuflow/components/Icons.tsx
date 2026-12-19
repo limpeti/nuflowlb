@@ -39,3 +39,14 @@ export const LinkIcon = ({ size = 16 }: P) => (
     <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
   </svg>
 );
+
+/** A „flowba jövünk” jel: napszemüveges fej, akcentszínnel. */
+export const FlowIcon = ({ size = 17, className = "" }: P) => (
+  <svg {...base(size)} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={`ml-1.5 inline-block align-[-3px] text-accent ${className}`}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M4 9h16" />
+    <path d="M6 9h5v1.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="currentColor" />
+    <path d="M13 9h5v1.5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z" fill="currentColor" />
+    <path d="M8.5 15.5q3.5 2.8 7 0" />
+  </svg>
+);

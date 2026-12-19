@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { FacebookIcon, InstagramIcon, MailIcon } from "./Icons";
+import { FacebookIcon, FlowIcon, InstagramIcon, MailIcon } from "./Icons";
 
 export function Footer() {
   const row = "footer-link flex min-h-8 items-center gap-3.5 font-label text-sm";
@@ -15,7 +15,7 @@ export function Footer() {
           <p className="m-0 text-chrome-muted">
             Hangos, nyers, magyarul. limpbizkit, nu metal és rap –<br />
             amitől igazán flowba jövünk
-            <span aria-hidden className="ml-1.5 inline-block h-2.5 w-2.5 rounded-full bg-accent align-middle" />
+            <FlowIcon />
           </p>
         </div>
         <div className="flex justify-center md:justify-self-end">

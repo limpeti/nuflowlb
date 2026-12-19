@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/site";
-import { CloseIcon, FacebookIcon, InstagramIcon, MenuIcon } from "./Icons";
+import { CloseIcon, FacebookIcon, FlowIcon, InstagramIcon, MenuIcon } from "./Icons";
 
 /** Ragadós fejléc: görgetéskor kompaktabb lesz; mobilon teljes képernyős menü. */
 export function HeaderBar() {
@@ -52,7 +52,7 @@ export function HeaderBar() {
             </span>
             <span className="hidden border-l-2 border-chrome-line pl-3.5 font-grotesk text-[13px] leading-tight md:block">
               <span className="block text-chrome-text">{site.tagline}</span>
-              <span className="block whitespace-nowrap text-chrome-muted">{site.subTagline}</span>
+              <span className="block whitespace-nowrap text-chrome-muted">{site.subTagline}<FlowIcon size={15} /></span>
             </span>
           </Link>
 
