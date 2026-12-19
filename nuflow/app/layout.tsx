@@ -26,11 +26,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0b0b0c", width: "device-width", initialScale: 1 };
 
+// A Tweaks panel élesben rejtett; fejlesztés közben (npm run dev) látszik.
+// Élesben is bekapcsolható: NEXT_PUBLIC_SHOW_TWEAKS=true környezeti változóval.
+const showTweaks = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_TWEAKS === "true";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="hu" data-theme="light" data-density="compact" data-card="offset" data-anim="on" data-grain="off" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: tweaksInitScript() }} />
+        {showTweaks && <script dangerouslySetInnerHTML={{ __html: tweaksInitScript() }} />}
       </head>
       <body>
         <a href="#tartalom" className="skip-link">Ugrás a tartalomra</a>
@@ -39,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <HeaderBar />
         <div id="tartalom">{children}</div>
         <Footer />
-        <TweaksPanel />
+        {showTweaks && <TweaksPanel />}
       </body>
     </html>
   );
