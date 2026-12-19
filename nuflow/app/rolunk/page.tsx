@@ -15,7 +15,7 @@ export default async function AboutPage() {
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Rólunk" }]} />
       <section className="relative mb-14 overflow-hidden border-b-[3px] border-text pb-8">
         <span className="inline-block -rotate-2 bg-accent px-3 py-1 font-label text-xs font-bold text-ink">RAJONGÓKTÓL RAJONGÓKNAK</span>
-        <h1 className="head mb-0 mt-4 text-[clamp(64px,10vw,150px)] leading-[.86]">Rólunk</h1>
+        <h1 className="head mb-0 mt-4 text-[clamp(44px,6vw,88px)] leading-[.9]">Rólunk</h1>
       </section>
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_1fr]">
         <div className="flex max-w-[680px] flex-col gap-5 text-lg">
