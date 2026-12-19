@@ -10,17 +10,20 @@ export function CategoryFilter({
   activeCategory,
   tags = [],
   activeTag,
+  className = "mb-8",
 }: {
   categories: Category[];
   activeCategory?: Category | null;
   tags?: Tag[];
   activeTag?: Tag | null;
+  /** Alsó térköz: a kategórianézetben kisebb, hogy a nagy cím fölött és alatt egyforma legyen a hely. */
+  className?: string;
 }) {
   const items = [{ id: "all", name: "Mind", href: "/", color: "var(--accent)", active: !activeCategory }].concat(
     categories.map((c) => ({ id: c.id, name: c.name, href: `/hirek/kategoria/${c.slug}`, color: c.color, active: activeCategory?.id === c.id })),
   );
   return (
-    <div className="mb-8 flex flex-col gap-3 border-b-[3px] border-text pb-4">
+    <div className={`${className} flex flex-col gap-3 border-b-[3px] border-text pb-4`}>
       <nav aria-label="Kategória-szűrő" className="scroll-x flex gap-2.5 px-0.5 py-1">
         {items.map((i) => (
           <Link
