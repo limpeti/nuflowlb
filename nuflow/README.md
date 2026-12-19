@@ -83,3 +83,4 @@ Kódmódosítás nélkül, csak JSON-szerkesztéssel:
 ## SEO és Facebook
 
 Oldalanként egyedi title, description, canonical; teljes Open Graph (`og:locale = hu_HU`, cikkeknél `article:published_time`, `article:section`, `article:tag`), Twitter Card, `fb:app_id` (a `NEXT_PUBLIC_FB_APP_ID` változóból). A Facebook-megosztás a sharer linket használja, ez a Facebook in-app böngészőjében is működik.
+..
