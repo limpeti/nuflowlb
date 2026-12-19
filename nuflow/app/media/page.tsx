@@ -11,7 +11,7 @@ export default async function MediaPage() {
     <main className="container-nf pb-24 pt-3.5">
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Média" }]} />
       <div className="mb-5 flex flex-wrap items-end gap-6 border-b-[3px] border-text pb-4">
-        <h1 className="head m-0 text-[clamp(72px,11vw,160px)] leading-[.85]">Média</h1>
+        <h1 className="head m-0 text-[clamp(44px,6vw,88px)] leading-[.9]">Média</h1>
         <p className="mb-2 max-w-[40ch] text-muted">Fotók, klipek, koncertfelvételek. Szűrj címkére, kattints a nagyításhoz.</p>
       </div>
       <MediaGallery items={items} tags={tags} />
