@@ -1,0 +1,23 @@
+[
+  {
+    "id": "limpbizkit",
+    "name": "Limp Bizkit",
+    "slug": "limpbizkit",
+    "color": "var(--cat-lb)",
+    "order": 1
+  },
+  {
+    "id": "numetal",
+    "name": "Nu Metal",
+    "slug": "numetal",
+    "color": "var(--cat-nm)",
+    "order": 2
+  },
+  {
+    "id": "rap",
+    "name": "Rap",
+    "slug": "rap",
+    "color": "var(--cat-rap)",
+    "order": 3
+  }
+]

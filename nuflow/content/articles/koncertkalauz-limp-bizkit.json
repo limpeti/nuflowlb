@@ -1,0 +1,41 @@
+{
+  "id": "koncertkalauz-limp-bizkit",
+  "slug": "koncertkalauz-limp-bizkit",
+  "title": "Koncertkalauz: így éld túl az első Limp Bizkit bulidat",
+  "lead": "Füldugó, kényelmes cipő, és jó, ha tudod, mikor jön a pogó. Rövid túlélőcsomag az első sorba készülőknek.",
+  "coverImage": "/images/cikkek/koncertkalauz-limp-bizkit.jpg",
+  "coverCaption": "Képaláírás helye – fotó: [FORRÁS / SZERZŐ]",
+  "categoryId": "limpbizkit",
+  "tagIds": [
+    "koncert"
+  ],
+  "author": "NuFlow szerkesztőség",
+  "publishedAt": "2026-12-16T09:00:00+01:00",
+  "updatedAt": "2026-12-16T09:00:00+01:00",
+  "readingTime": 4,
+  "featured": false,
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Füldugó, kényelmes cipő, és jó, ha tudod, mikor jön a pogó. Rövid túlélőcsomag az első sorba készülőknek."
+    },
+    {
+      "type": "heading",
+      "text": "A cikk szövegének helye"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Itt jön a cikk törzsszövege. A tartalom egyelőre helykitöltő: a szerkesztő a JSON-fájlban, később az admin felületen írja meg.]"
+    },
+    {
+      "type": "quote",
+      "text": "[Kiemelt idézet helye]",
+      "cite": "[forrás]"
+    }
+  ],
+  "seo": {
+    "metaTitle": "",
+    "metaDescription": "",
+    "ogImage": ""
+  }
+}

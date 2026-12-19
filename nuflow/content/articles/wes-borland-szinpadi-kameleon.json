@@ -1,0 +1,41 @@
+{
+  "id": "wes-borland-szinpadi-kameleon",
+  "slug": "wes-borland-szinpadi-kameleon",
+  "title": "Wes Borland, a színpadi kaméleon",
+  "lead": "Testfesték, maszkok, fekete kontaktlencse: a gitáros minden turnén új figurát talált ki. Összeszedtük a legemlékezetesebb külsőit.",
+  "coverImage": "/images/cikkek/wes-borland-szinpadi-kameleon.jpg",
+  "coverCaption": "Képaláírás helye – fotó: [FORRÁS / SZERZŐ]",
+  "categoryId": "limpbizkit",
+  "tagIds": [
+    "wes-borland"
+  ],
+  "author": "NuFlow szerkesztőség",
+  "publishedAt": "2026-12-17T09:00:00+01:00",
+  "updatedAt": "2026-12-17T09:00:00+01:00",
+  "readingTime": 5,
+  "featured": false,
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Testfesték, maszkok, fekete kontaktlencse: a gitáros minden turnén új figurát talált ki. Összeszedtük a legemlékezetesebb külsőit."
+    },
+    {
+      "type": "heading",
+      "text": "A cikk szövegének helye"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Itt jön a cikk törzsszövege. A tartalom egyelőre helykitöltő: a szerkesztő a JSON-fájlban, később az admin felületen írja meg.]"
+    },
+    {
+      "type": "quote",
+      "text": "[Kiemelt idézet helye]",
+      "cite": "[forrás]"
+    }
+  ],
+  "seo": {
+    "metaTitle": "",
+    "metaDescription": "",
+    "ogImage": ""
+  }
+}

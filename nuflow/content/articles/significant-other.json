@@ -1,0 +1,70 @@
+{
+  "id": "significant-other",
+  "slug": "significant-other",
+  "title": "Significant Other: a lemez, amitől felrobbant a nu metal",
+  "lead": "Piros sapka, vastag basszus, szemtelen refrének. Újrahallgattuk az albumot, ami a Limp Bizkitet a rádiókból a stadionokba repítette – és megnéztük, mi maradt belőle mára.",
+  "coverImage": "/images/cikkek/significant-other.jpg",
+  "coverCaption": "Képaláírás helye – fotó: [FORRÁS / SZERZŐ]",
+  "categoryId": "limpbizkit",
+  "tagIds": [
+    "fred-durst",
+    "wes-borland"
+  ],
+  "author": "NuFlow szerkesztőség",
+  "publishedAt": "2026-12-18T09:00:00+01:00",
+  "updatedAt": "2026-12-18T09:00:00+01:00",
+  "readingTime": 7,
+  "featured": true,
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A kilencvenes évek végén a gitárzene két dolgot tanult meg egyszerre: hogy lehet groove-olni, és hogy lehet rappelni felette. A Limp Bizkit második lemeze ezt a két leckét egy hangos, szemtelen és bődületesen fülbemászó csomagba rakta össze."
+    },
+    {
+      "type": "paragraph",
+      "text": "Ami a zenekar debütálásán még nyers ötletnek hatott, itt kiforrott hangzás lett: tömör, mély gitárok, levegős versszakok és refrének, amiket egy egész koncertterem visszakiabál."
+    },
+    {
+      "type": "heading",
+      "text": "Miért pont ez a lemez?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Wes Borland gitárjátéka – furcsa hangolások, zajok és riffek, amik inkább textúrák, mint dallamok.",
+        "A ritmusszekció – a basszus és a dob úgy lüktet, mintha egy hiphop-alap élőben szólna.",
+        "A vendégek – a rap világa nem díszlet, hanem teljes jogú szereplő a dalokban."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Nem kellett szeretni. Elég volt, hogy nem lehetett nem hallani.",
+      "cite": "a szerző"
+    },
+    {
+      "type": "heading",
+      "text": "Nézd meg újra"
+    },
+    {
+      "type": "youtube",
+      "videoId": "VIDEO_ID",
+      "title": "Beágyazott videó helye"
+    },
+    {
+      "type": "paragraph",
+      "text": "A lemez öröksége ma is ott van minden olyan zenekarban, amely nem tud – vagy nem akar – választani a gitár és a mikrofon között."
+    },
+    {
+      "type": "image",
+      "src": "/images/cikkek/significant-other-2.jpg",
+      "alt": "Helykitöltő kép halftone mintával",
+      "caption": "Képaláírás helye"
+    }
+  ],
+  "seo": {
+    "metaTitle": "",
+    "metaDescription": "",
+    "ogImage": ""
+  }
+}

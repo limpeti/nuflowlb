@@ -1,0 +1,136 @@
+[
+  {
+    "id": "m1",
+    "type": "image",
+    "title": "Első sor, pogó előtt",
+    "tags": [
+      "koncert",
+      "fred-durst"
+    ],
+    "width": 960,
+    "height": 1200,
+    "src": "/images/media/m1.jpg",
+    "thumbnail": "/images/media/m1.jpg",
+    "alt": "Első sor, pogó előtt"
+  },
+  {
+    "id": "m2",
+    "type": "youtube",
+    "title": "Klipelemzés: a piros sapka esztétikája",
+    "tags": [
+      "klip"
+    ],
+    "width": 1200,
+    "height": 675,
+    "src": "VIDEO_ID",
+    "thumbnail": "/images/media/m2.jpg",
+    "alt": "Klipelemzés: a piros sapka esztétikája"
+  },
+  {
+    "id": "m3",
+    "type": "image",
+    "title": "Wes Borland festett arcai",
+    "tags": [
+      "wes-borland"
+    ],
+    "width": 1200,
+    "height": 1200,
+    "src": "/images/media/m3.jpg",
+    "thumbnail": "/images/media/m3.jpg",
+    "alt": "Wes Borland festett arcai"
+  },
+  {
+    "id": "m4",
+    "type": "image",
+    "title": "Maszkok közelről",
+    "tags": [
+      "slipknot"
+    ],
+    "width": 900,
+    "height": 1200,
+    "src": "/images/media/m4.jpg",
+    "thumbnail": "/images/media/m4.jpg",
+    "alt": "Maszkok közelről"
+  },
+  {
+    "id": "m5",
+    "type": "youtube",
+    "title": "Korn élő – rajongói felvétel",
+    "tags": [
+      "koncert",
+      "korn"
+    ],
+    "width": 1200,
+    "height": 675,
+    "src": "VIDEO_ID",
+    "thumbnail": "/images/media/m5.jpg",
+    "alt": "Korn élő – rajongói felvétel"
+  },
+  {
+    "id": "m6",
+    "type": "image",
+    "title": "Turnéplakátok gyűjteménye",
+    "tags": [
+      "eminem"
+    ],
+    "width": 1200,
+    "height": 900,
+    "src": "/images/media/m6.jpg",
+    "thumbnail": "/images/media/m6.jpg",
+    "alt": "Turnéplakátok gyűjteménye"
+  },
+  {
+    "id": "m7",
+    "type": "image",
+    "title": "Héthúros gitárok a backstage-ben",
+    "tags": [
+      "korn"
+    ],
+    "width": 800,
+    "height": 1200,
+    "src": "/images/media/m7.jpg",
+    "thumbnail": "/images/media/m7.jpg",
+    "alt": "Héthúros gitárok a backstage-ben"
+  },
+  {
+    "id": "m8",
+    "type": "image",
+    "title": "Fesztiváltömeg naplementében",
+    "tags": [
+      "koncert"
+    ],
+    "width": 1200,
+    "height": 1200,
+    "src": "/images/media/m8.jpg",
+    "thumbnail": "/images/media/m8.jpg",
+    "alt": "Fesztiváltömeg naplementében"
+  },
+  {
+    "id": "m9",
+    "type": "youtube",
+    "title": "A legjobb nu metal klipek – válogatás",
+    "tags": [
+      "klip",
+      "fred-durst"
+    ],
+    "width": 1200,
+    "height": 675,
+    "src": "VIDEO_ID",
+    "thumbnail": "/images/media/m9.jpg",
+    "alt": "A legjobb nu metal klipek – válogatás"
+  },
+  {
+    "id": "m10",
+    "type": "image",
+    "title": "Rap és rock egy színpadon",
+    "tags": [
+      "eminem",
+      "koncert"
+    ],
+    "width": 960,
+    "height": 1200,
+    "src": "/images/media/m10.jpg",
+    "thumbnail": "/images/media/m10.jpg",
+    "alt": "Rap és rock egy színpadon"
+  }
+]

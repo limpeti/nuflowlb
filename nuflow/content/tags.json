@@ -1,0 +1,68 @@
+[
+  {
+    "id": "fred-durst",
+    "name": "Fred Durst",
+    "slug": "fred-durst",
+    "categoryId": "limpbizkit"
+  },
+  {
+    "id": "wes-borland",
+    "name": "Wes Borland",
+    "slug": "wes-borland",
+    "categoryId": "limpbizkit"
+  },
+  {
+    "id": "koncert",
+    "name": "Koncert",
+    "slug": "koncert",
+    "categoryId": "limpbizkit"
+  },
+  {
+    "id": "slipknot",
+    "name": "Slipknot",
+    "slug": "slipknot",
+    "categoryId": "numetal"
+  },
+  {
+    "id": "korn",
+    "name": "Korn",
+    "slug": "korn",
+    "categoryId": "numetal"
+  },
+  {
+    "id": "deftones",
+    "name": "Deftones",
+    "slug": "deftones",
+    "categoryId": "numetal"
+  },
+  {
+    "id": "linkin-park",
+    "name": "Linkin Park",
+    "slug": "linkin-park",
+    "categoryId": "numetal"
+  },
+  {
+    "id": "eminem",
+    "name": "Eminem",
+    "slug": "eminem",
+    "categoryId": "rap"
+  },
+  {
+    "id": "cypress-hill",
+    "name": "Cypress Hill",
+    "slug": "cypress-hill",
+    "categoryId": "rap"
+  },
+  {
+    "id": "run-dmc",
+    "name": "Run-DMC",
+    "slug": "run-dmc",
+    "categoryId": "rap"
+  },
+  {
+    "id": "klip",
+    "name": "Klip",
+    "slug": "klip",
+    "categoryId": null
+  }
+]

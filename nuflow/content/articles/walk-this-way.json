@@ -1,0 +1,41 @@
+{
+  "id": "walk-this-way",
+  "slug": "walk-this-way",
+  "title": "Walk This Way: a dal, ami összehozta a rapet és a rockot",
+  "lead": "Egy fal, amit szó szerint áttörtek a klipben. A rap-metal gyökereinél ez az egyik első és legfontosabb pillanat.",
+  "coverImage": "/images/cikkek/walk-this-way.jpg",
+  "coverCaption": "Képaláírás helye – fotó: [FORRÁS / SZERZŐ]",
+  "categoryId": "rap",
+  "tagIds": [
+    "run-dmc"
+  ],
+  "author": "NuFlow szerkesztőség",
+  "publishedAt": "2026-12-10T09:00:00+01:00",
+  "updatedAt": "2026-12-10T09:00:00+01:00",
+  "readingTime": 4,
+  "featured": true,
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Egy fal, amit szó szerint áttörtek a klipben. A rap-metal gyökereinél ez az egyik első és legfontosabb pillanat."
+    },
+    {
+      "type": "heading",
+      "text": "A cikk szövegének helye"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Itt jön a cikk törzsszövege. A tartalom egyelőre helykitöltő: a szerkesztő a JSON-fájlban, később az admin felületen írja meg.]"
+    },
+    {
+      "type": "quote",
+      "text": "[Kiemelt idézet helye]",
+      "cite": "[forrás]"
+    }
+  ],
+  "seo": {
+    "metaTitle": "",
+    "metaDescription": "",
+    "ogImage": ""
+  }
+}

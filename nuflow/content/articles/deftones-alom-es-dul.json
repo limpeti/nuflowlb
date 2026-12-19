@@ -1,0 +1,41 @@
+{
+  "id": "deftones-alom-es-dul",
+  "slug": "deftones-alom-es-dul",
+  "title": "Deftones: a nu metal, ami inkább álom, mint düh",
+  "lead": "Shoegaze-hangulat, suttogásból üvöltésbe váltó ének. Miért lóg ki – és miért öregszik a legszebben – a Deftones a saját generációjából?",
+  "coverImage": "/images/cikkek/deftones-alom-es-dul.jpg",
+  "coverCaption": "Képaláírás helye – fotó: [FORRÁS / SZERZŐ]",
+  "categoryId": "numetal",
+  "tagIds": [
+    "deftones"
+  ],
+  "author": "NuFlow szerkesztőség",
+  "publishedAt": "2026-12-12T09:00:00+01:00",
+  "updatedAt": "2026-12-12T09:00:00+01:00",
+  "readingTime": 6,
+  "featured": false,
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Shoegaze-hangulat, suttogásból üvöltésbe váltó ének. Miért lóg ki – és miért öregszik a legszebben – a Deftones a saját generációjából?"
+    },
+    {
+      "type": "heading",
+      "text": "A cikk szövegének helye"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Itt jön a cikk törzsszövege. A tartalom egyelőre helykitöltő: a szerkesztő a JSON-fájlban, később az admin felületen írja meg.]"
+    },
+    {
+      "type": "quote",
+      "text": "[Kiemelt idézet helye]",
+      "cite": "[forrás]"
+    }
+  ],
+  "seo": {
+    "metaTitle": "",
+    "metaDescription": "",
+    "ogImage": ""
+  }
+}

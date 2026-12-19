@@ -1,0 +1,41 @@
+{
+  "id": "slipknot-maszkok",
+  "slug": "slipknot-maszkok",
+  "title": "Kilenc maszk, egy zenekar: a Slipknot vizuális nyelve",
+  "lead": "Overall, vonalkód, számok a hátakon. A maszkok nemcsak jelmezek: a zenekar teljes identitása épül rájuk.",
+  "coverImage": "/images/cikkek/slipknot-maszkok.jpg",
+  "coverCaption": "Képaláírás helye – fotó: [FORRÁS / SZERZŐ]",
+  "categoryId": "numetal",
+  "tagIds": [
+    "slipknot"
+  ],
+  "author": "NuFlow szerkesztőség",
+  "publishedAt": "2026-12-14T09:00:00+01:00",
+  "updatedAt": "2026-12-14T09:00:00+01:00",
+  "readingTime": 5,
+  "featured": true,
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Overall, vonalkód, számok a hátakon. A maszkok nemcsak jelmezek: a zenekar teljes identitása épül rájuk."
+    },
+    {
+      "type": "heading",
+      "text": "A cikk szövegének helye"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Itt jön a cikk törzsszövege. A tartalom egyelőre helykitöltő: a szerkesztő a JSON-fájlban, később az admin felületen írja meg.]"
+    },
+    {
+      "type": "quote",
+      "text": "[Kiemelt idézet helye]",
+      "cite": "[forrás]"
+    }
+  ],
+  "seo": {
+    "metaTitle": "",
+    "metaDescription": "",
+    "ogImage": ""
+  }
+}

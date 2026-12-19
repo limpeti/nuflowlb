@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENEK
+   Minden design-érték itt van, CSS változóként. A Tweaks panel
+   és a későbbi témázás is ezeket írja felül (<html> attribútumok
+   és inline változók), a komponensek csak ezeket használják.
+   ============================================================ */
+:root {
+  /* Fontcsaládok (a csomagok az app/layout.tsx-ben töltődnek be) */
+  --font-anton: "Anton";
+  --font-bebas: "Bebas Neue";
+  --font-oswald: "Oswald Variable";
+  --font-inter: "Inter Variable";
+  --font-mono: "JetBrains Mono";
+  --font-space: "Space Grotesk";
+
+  /* Felületek – világos téma (alapértelmezett) */
+  --bg: #f1efe9;
+  --surface: #e4e1d8;
+  --text: #0f0f10;
+  --muted: #55555b;
+  --line: #c9c5b9;
+
+  /* Akcent és kategóriák */
+  --accent: #1ca3a6;
+  --cat-lb: #c20a0a;
+  --cat-nm: #b4b3ff;
+  --cat-rap: #23be3d;
+  --ink: #0b0b0c; /* szöveg színes kitöltésen (matricák, gombok) */
+
+  /* Fekete „keret”: fejléc, lábléc – mindkét témában sötét */
+  --chrome-bg: #0b0b0c;
+  --chrome-surface: #151517;
+  --chrome-text: #ededed;
+  --chrome-muted: #8a8a8f;
+  --chrome-line: #2a2a2f;
+  --ticker-bg: #2d2e28;
+  --ticker-text: #ededed;
+
+  /* Interakció */
+  --ttl-hover: color-mix(in srgb, var(--cat-lb) 80%, #000);
+
+  /* Tipográfia */
+  --font-head: var(--font-anton), Impact, sans-serif;
+  --head-w: 400;
+  --font-label: var(--font-mono), ui-monospace, monospace;
+  --font-grotesk: var(--font-space), sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  /* Méretek (a Tweaks panel S/M/L értékei szorzók) */
+  --gap: 12px;
+  --chip: 0.85; /* kategóriamatricák */
+  --fb: 0.68; /* kategória-szűrő gombok */
+  --tg: 0.85; /* tag chipek */
+  --grain: 0;
+
+  --container: 1440px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0b0c;
+  --surface: #151517;
+  --text: #ededed;
+  --muted: #8a8a8f;
+  --line: #2a2a2f;
+  --ttl-hover: var(--cat-lb);
+}
+
+[data-density="normal"] { --gap: 20px; }
+[data-density="spacious"] { --gap: 34px; }
+
+/* Tailwind: a tokenek utility-osztályként is elérhetők (bg-bg, text-muted, font-head …) */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-ink: var(--ink);
+  --color-cat-lb: var(--cat-lb);
+  --color-cat-nm: var(--cat-nm);
+  --color-cat-rap: var(--cat-rap);
+  --color-chrome: var(--chrome-bg);
+  --color-chrome-text: var(--chrome-text);
+  --color-chrome-muted: var(--chrome-muted);
+  --color-chrome-line: var(--chrome-line);
+  --font-head: var(--font-head);
+  --font-label: var(--font-label);
+  --font-grotesk: var(--font-grotesk);
+  --font-body: var(--font-body);
+  --breakpoint-sm: 375px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1440px;
+}
+
+/* ============ Alapok ============ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.container-nf { max-width: var(--container); margin-inline: auto; padding-inline: 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--accent); color: var(--ink); padding: 10px 16px; font-family: var(--font-label); font-weight: 700; }
+.skip-link:focus { top: 12px; }
+
+.head { font-family: var(--font-head); font-weight: var(--head-w); text-transform: uppercase; line-height: 0.98; padding-top: 0.08em; }
+.label { font-family: var(--font-label); font-weight: 700; text-transform: uppercase; }
+.scroll-x { overflow-x: auto; scrollbar-width: none; }
+.scroll-x::-webkit-scrollbar { display: none; }
+
+/* Grain overlay */
+.grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: var(--grain);
+  background-image: radial-gradient(rgba(255,255,255,.55) .7px, transparent 1px), radial-gradient(rgba(0,0,0,.6) .7px, transparent 1px);
+  background-size: 3px 3px, 5px 5px; background-position: 0 0, 1px 2px;
+}
+
+/* ============ Ticker ============ */
+.ticker-track { display: flex; width: max-content; animation: nf-tick 70s linear infinite; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+@keyframes nf-tick { to { transform: translateX(-50%); } }
+
+/* ============ Matricák (kategória-címke) ============ */
+.sticker {
+  display: inline-flex; align-items: center; gap: .55em;
+  padding: .34em .85em; border: 1px solid var(--sticker-border, transparent);
+  background: var(--sticker-bg); color: var(--sticker-fg, var(--ink));
+  font-family: var(--font-label); font-weight: 700; text-transform: uppercase;
+  font-size: calc(11px * var(--chip) / .85); line-height: 1.2;
+}
+.sticker--tilt { transform: rotate(-2deg); }
+.sticker__dot { width: .7em; height: .7em; background: var(--cat-lb); flex: none; }
+
+/* Tag chip */
+.tag-chip {
+  display: inline-flex; align-items: center; min-height: calc(30px * var(--tg)); padding: 2px calc(10px * var(--tg));
+  border: 2px solid var(--chip-color, var(--muted)); border-radius: 999px; background: var(--chip-bg, transparent); color: var(--chip-fg, var(--text));
+  font-family: var(--font-label); font-weight: 700; text-transform: uppercase; font-size: calc(13px * var(--tg)); line-height: 1.2; white-space: nowrap;
+}
+
+/* Kategória-szűrő gomb */
+.filter-btn {
+  flex: none; min-height: max(44px, calc(48px * var(--fb))); display: inline-flex; align-items: center;
+  padding: calc(6px * var(--fb)) calc(20px * var(--fb));
+  font-family: var(--font-head); font-weight: var(--head-w); font-size: calc(22px * var(--fb)); letter-spacing: .03em; text-transform: uppercase;
+  border: 3px solid var(--btn-color); background: transparent; color: var(--text); white-space: nowrap;
+}
+.filter-btn[aria-current="page"] { background: var(--btn-color); color: var(--ink); transform: rotate(-2deg); box-shadow: 4px 4px 0 var(--text); }
+.filter-btn:hover { animation: nf-glitch .3s steps(3) 2; }
+@keyframes nf-glitch {
+  33% { transform: translate(-2px, 1px); text-shadow: 2px 0 var(--cat-lb), -2px 0 var(--cat-rap); }
+  66% { transform: translate(2px, -1px); text-shadow: -2px 0 var(--accent); }
+}
+
+/* ============ Kártyák ============ */
+.card { position: relative; display: flex; background: var(--surface); transition: transform .25s ease, box-shadow .25s ease, outline-color .25s; }
+.card:hover, .card:focus-within { transform: translateY(-4px); }
+[data-card="offset"] .card:hover, [data-card="offset"] .card:focus-within { box-shadow: 7px 7px 0 var(--accent); }
+[data-card="plain"] .card:hover { box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+[data-card="frame"] .card { outline: 2px solid var(--line); }
+[data-card="frame"] .card:hover { outline-color: var(--accent); }
+.card__media { position: relative; overflow: hidden; background: #1a1a1c; }
+.card__media img { transition: transform .9s ease; }
+.card:hover .card__media img { transform: scale(1.05); }
+.card__title { transition: color .25s ease; }
+.card:hover .card__title, .card:focus-within .card__title { color: var(--ttl-hover); }
+/* A kártya teljes felülete kattintható, de a link a címen van (akadálymentes) */
+.card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+
+.clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Hírrács */
+.news-grid { display: grid; grid-template-columns: 1fr; gap: var(--gap); }
+@media (min-width: 768px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .news-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1fr; gap: var(--gap); }
+@media (min-width: 1024px) { .hero { grid-template-columns: 1.55fr 1fr; } }
+.side-thumb { width: 200px; }
+@media (min-width: 1024px) and (max-width: 1279px) { .side-thumb { width: 130px; } }
+@media (max-width: 767px) { .side-thumb { width: 104px; min-height: 104px; } }
+
+/* Megjelenés görgetéskor */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Cikk törzs */
+.prose-nf { font-size: 18px; line-height: 1.7; }
+.prose-nf a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.prose-nf a:hover { color: var(--ttl-hover); }
+
+/* Lábléc linkek */
+.footer-link { color: var(--chrome-muted); transition: color .2s; }
+.footer-link:hover { color: var(--chrome-text); }
+
+/* Médiarács (masonry) */
+.masonry { column-count: 1; column-gap: 18px; }
+.masonry > * { break-inside: avoid; margin-bottom: 18px; }
+@media (min-width: 768px) { .masonry { column-count: 2; } }
+@media (min-width: 1024px) { .masonry { column-count: 3; } }
+@media (min-width: 1440px) { .masonry { column-count: 4; } }
+
+/* ============ Animációk ki: Tweaks vagy rendszerbeállítás ============ */
+[data-anim="off"] *, [data-anim="off"] *::before, [data-anim="off"] *::after { animation: none !important; transition: none !important; }
+[data-anim="off"] .reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Grain: a Tweaks panel kapcsolja (data-grain) és állítja (--grain-strength) */
+[data-grain="on"] { --grain: calc(var(--grain-strength, .45) * .32); }

@@ -1,0 +1,41 @@
+{
+  "id": "cypress-hill-rock-superstar",
+  "slug": "cypress-hill-rock-superstar",
+  "title": "Cypress Hill és a gitárok: a (Rock) Superstar története",
+  "lead": "A Los Angeles-i rapcsapat sosem félt a torzítótól. Ez a szám lett a bizonyíték, hogy a két világ egy refrénben is megfér.",
+  "coverImage": "/images/cikkek/cypress-hill-rock-superstar.jpg",
+  "coverCaption": "Képaláírás helye – fotó: [FORRÁS / SZERZŐ]",
+  "categoryId": "rap",
+  "tagIds": [
+    "cypress-hill"
+  ],
+  "author": "NuFlow szerkesztőség",
+  "publishedAt": "2026-12-09T09:00:00+01:00",
+  "updatedAt": "2026-12-09T09:00:00+01:00",
+  "readingTime": 4,
+  "featured": false,
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A Los Angeles-i rapcsapat sosem félt a torzítótól. Ez a szám lett a bizonyíték, hogy a két világ egy refrénben is megfér."
+    },
+    {
+      "type": "heading",
+      "text": "A cikk szövegének helye"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Itt jön a cikk törzsszövege. A tartalom egyelőre helykitöltő: a szerkesztő a JSON-fájlban, később az admin felületen írja meg.]"
+    },
+    {
+      "type": "quote",
+      "text": "[Kiemelt idézet helye]",
+      "cite": "[forrás]"
+    }
+  ],
+  "seo": {
+    "metaTitle": "",
+    "metaDescription": "",
+    "ogImage": ""
+  }
+}

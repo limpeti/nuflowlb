@@ -1,0 +1,23 @@
+import { CategoryFilter } from "./CategoryFilter";
+import { NewsList } from "./NewsList";
+import type { CardData } from "./ArticleCard";
+import type { Category, Tag } from "@/lib/types";
+
+/** Szűrt nézet (kategória vagy tag): szűrősáv, nagy kategórianév, hírrács. */
+export function CategoryView({ categories, category, tags, activeTag, cards }: { categories: Category[]; category: Category; tags: Tag[]; activeTag?: Tag | null; cards: CardData[] }) {
+  return (
+    <main className="container-nf pb-10 pt-5">
+      <CategoryFilter categories={categories} activeCategory={category} tags={tags} activeTag={activeTag} />
+      <section className="relative mb-8 overflow-hidden border-b-[3px] border-text pb-6 pt-1.5">
+        <h1 className="head m-0 text-[clamp(44px,6vw,88px)] leading-[.9]">{category.name}</h1>
+        {activeTag && (
+          <span className="absolute bottom-8 right-0 -rotate-2 px-4 py-2 font-label text-[13px] font-bold text-ink" style={{ background: category.color }}>
+            #{activeTag.name.toUpperCase()}
+          </span>
+        )}
+      </section>
+      <h2 className="sr-only">Friss hírek</h2>
+      <NewsList items={cards} />
+    </main>
+  );
+}
