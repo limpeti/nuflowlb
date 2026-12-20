@@ -67,7 +67,7 @@ export default async function ArticlePage({ params }: Props) {
           </div>
         </header>
 
-        <figure className="mb-14 mt-0">
+        <figure className="mb-8 mt-0">
           <div className="relative aspect-video overflow-hidden bg-[#1a1a1c]">
             <Image src={a.coverImage} alt={a.coverCaption || a.title} fill priority sizes="(min-width:1240px) 1192px, 100vw" className="object-cover" />
           </div>

@@ -288,7 +288,7 @@ function Preview({
           <span>{estimateReadingTime(blocks)} PERC OLVASÁS</span>
         </div>
       </header>
-      <figure className="mb-14 mt-0">
+      <figure className="mb-8 mt-0">
         {coverSrc ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={coverSrc} alt="" className="adm-thumb aspect-video w-full" />
