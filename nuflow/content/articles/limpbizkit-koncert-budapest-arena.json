@@ -1,0 +1,34 @@
+{
+  "id": "limpbizkit-koncert-budapest-arena",
+  "slug": "limpbizkit-koncert-budapest-arena",
+  "title": "És igen: Budapest Aréna 2027.07.21",
+  "lead": "Visszatér Magyarországra a Limp Bizkit: a nu metal királya 2027 júliusában ezúttal önálló koncertet ad Budapesten.",
+  "coverImage": "/images/cikkek/limpbizkit-koncert-budapest-arena-b157ca.jpg",
+  "coverCaption": "Budapest Aréna 2027.07.21 limpbbizkit koncert bejelntés",
+  "categoryId": "limpbizkit",
+  "tagIds": [
+    "koncert"
+  ],
+  "author": "NuFlow",
+  "publishedAt": "2026-12-20T12:00:23+01:00",
+  "updatedAt": "2026-12-20T12:11:18+01:00",
+  "featured": true,
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A 2000-es évek elején szinte lehetetlen volt nem belefutni a Limp Bizkit dalaiba, hiszen az amerikai nu metal banda nevéhez olyan klasszikusok köthetők, mint a My Generation, a Rollin’ vagy a Break Stuff. A karizmatikus Fred Durst vezette Limp Bizkit a rap-metál egyik legnagyobb neve, akik popkultúrális magasságokba emelték a műfajt és a mainstream irányzatok meghatározói voltak.\n\nA zenekar dalai máig igazi generációs himnuszok, amelyeket a legjobb több ezer rajongóval együtt, a közönség soraiban énekelni. A Limp Bizkit jelenleg is aktívan turnézik, 2027 nyarán pedig visszatérnek Európába, hogy fejest ugorjanak a fesztiválokba és a nyári koncertekbe. Nálunk utoljára 2019-ben jártak a Campus Fesztiválon, most pedig egy önálló show-val örvendeztetik meg a magyar rajongókat július 21-én, a Budapest Arénában."
+    },
+    {
+      "type": "heading",
+      "text": "Jegyinfó"
+    },
+    {
+      "type": "paragraph",
+      "text": "A budapesti koncertre a Live Nation regisztrált tagjai már december 11-én, pénteken 12 órától vásárolhatnak jegyeket. Az általános értékesítés december 14-én, hétfőn déli 12 órakor indul a Live Nation és a Funcode felületein."
+    }
+  ],
+  "seo": {
+    "metaTitle": "",
+    "metaDescription": ""
+  }
+}
