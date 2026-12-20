@@ -18,7 +18,7 @@ export function Hero({ main, side }: { main: CardData; side: CardData[] }) {
             <Sticker category={main.category} tilt />
             <span className="font-label text-xs uppercase text-muted">{main.tags.map((t) => `#${t.name}`).join("  ")}</span>
           </div>
-          <h1 id="hero-title" className="head card__title m-0 text-[clamp(32px,3.4vw,50px)]">
+          <h1 id="hero-title" className="head as-typed card__title m-0 text-[clamp(32px,3.4vw,50px)]">
             <Link href={`/hirek/${main.slug}`} className="card__link">{main.title}</Link>
           </h1>
           <p className="m-0 max-w-[62ch] text-[17px] leading-normal text-muted">{main.lead}</p>
@@ -35,7 +35,7 @@ export function Hero({ main, side }: { main: CardData; side: CardData[] }) {
             </div>
             <div className="flex min-w-0 flex-col gap-[7px]">
               <span className="flex self-start"><Sticker category={a.category} /></span>
-              <h2 className="head card__title m-0 text-[22px] leading-[1.02]">
+              <h2 className="head as-typed card__title m-0 text-[22px] leading-[1.02]">
                 <Link href={`/hirek/${a.slug}`} className="card__link">{a.title}</Link>
               </h2>
               <p className="clamp-3 m-0 text-sm leading-snug text-muted">{a.lead}</p>

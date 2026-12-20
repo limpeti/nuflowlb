@@ -59,7 +59,7 @@ export default async function ArticlePage({ params }: Props) {
               <Link key={t.id} href={t.categoryId ? `/hirek/tag/${t.slug}` : "/media"} className="tag-chip">#{t.name}</Link>
             ))}
           </div>
-          <h1 className="head m-0 text-[clamp(36px,4.6vw,68px)] leading-[.96]">{a.title}</h1>
+          <h1 className="head as-typed m-0 text-[clamp(36px,4.6vw,68px)] leading-[.96]">{a.title}</h1>
           <p className="m-0 text-[22px] leading-normal text-muted">{a.lead}</p>
           <div className="flex flex-wrap items-center gap-[18px] border-t border-line pt-3.5 font-label text-[13px] text-muted">
             <time dateTime={a.publishedAt}>{formatDate(a.publishedAt)}</time>
@@ -95,7 +95,7 @@ export default async function ArticlePage({ params }: Props) {
                       </span>
                       <span className="flex min-w-0 flex-col gap-1.5">
                         <span className="font-label text-[11px] font-bold" style={{ color: r.categoryId === "limpbizkit" ? "var(--cat-lb)" : "var(--muted)" }}>{catOf(r.categoryId)?.name.toUpperCase()}</span>
-                        <Link href={`/hirek/${r.slug}`} className="head card__title card__link text-xl leading-[1.05]">{r.title}</Link>
+                        <Link href={`/hirek/${r.slug}`} className="head as-typed card__title card__link text-xl leading-[1.05]">{r.title}</Link>
                       </span>
                     </li>
                   ))}

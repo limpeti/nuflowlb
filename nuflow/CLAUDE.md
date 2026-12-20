@@ -33,7 +33,7 @@ A design forrása a Claude Design vásznon van; a tokenek a `app/globals.css` el
 - **Hero:** 1 kiemelt cikk 16:9 képpel + 3 oldalsó poszt; a két oszlop mindig egyforma magas, az oldalsó posztok képe a kártya magasságát tölti ki. Alatta a „MÉG TÖBB” döntött matrica a vonal elején.
 - **Kategória-szűrő:** a hero fölött, a tagekkel együtt; NEM ragad. Görgetéskor csak a NUFLOW logósor marad fent (kompaktabb lesz).
 - **Méretek (alap):** kompakt rács, S méretű matricák, szűrőgombok és tagek.
-- **Tipográfia:** címsorok Anton, csupa nagybetű; címkék/dátumok JetBrains Mono; folyószöveg Inter 17–18px; alcím Space Grotesk. A logó: NUFLOW, a „FLOW” akcentszínnel.
+- **Tipográfia:** címsorok Anton, csupa nagybetű – KIVÉVE a cikkcímeket (kártyák, hero, cikkoldal), a cikk alcímeit és az idézeteket: ezek úgy jelennek meg, ahogy a szerző beírta (`.head.as-typed`, a felhasználó kérése); címkék/dátumok JetBrains Mono; folyószöveg Inter 17–18px; alcím Space Grotesk. A logó: NUFLOW, a „FLOW” akcentszínnel.
 - **Logó** minden oldalon a főoldalra visz. A morzsamenü a cikk, Média, Rólunk oldalon van (Home / …), a főoldalon és a kategórianézetben nincs.
 - A felhasználó a „gagyi”, túldíszített megoldásokat nem szereti: inkább kevesebb, de tudatos elem.
 
@@ -52,6 +52,7 @@ A design forrása a Claude Design vásznon van; a tokenek a `app/globals.css` el
 - **Műveletek:** `lib/admin/ops.ts` (cikk mentése/törlése, tag mentése cikkekhez rendeléssel/törlése mindenhonnan, média). Kliens–szerver közös típusok: `lib/admin/shared.ts`. Az admin a saját adatait közvetlenül a tárolóból olvassa, nem a `lib/content.ts`-ből (az a build-idejű, nyilvános adatforrás).
 - **Képek:** a böngésző kicsinyíti őket (`prepareImage`, JPEG), a szerkesztőben `upload:<kulcs>` hivatkozásként szerepelnek, a szerver `public/images/cikkek/` vagy `public/images/media/` alá menti őket. Törléskor a kép a repóban marad (a felhasználó kérése). Az admin a képeket a `/admin/api/raw/?p=/images/...` végponton mutatja, így a még ki nem élesedetteket is. A Vercel kéréshatára kb. 4,5 MB.
 - A kategóriák nem szerkeszthetők az adminban, csak választhatók (a felhasználó döntése); a tagek teljesen kezelhetők.
+- **Bekezdésformázás:** a `paragraph` blokk szövegében egyszerű jelölés lehet: `**félkövér**`, `## alcím`, `- felsorolás`, `1. számozott`; a sortörések és üres sorok megmaradnak (`lib/richtext.ts`, megjelenítés: `components/ArticleBody.tsx`, admin gombsor: `components/admin/RichTextarea.tsx`).
 - Admin-stílusok: `.adm-*` osztályok a `globals.css`-ben, ugyanazokkal a tokenekkel; törlés színe `--danger`.
 
 ## Hátralévő tartalmi teendők

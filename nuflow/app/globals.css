@@ -123,6 +123,8 @@ img { max-width: 100%; height: auto; }
 
 .head { font-family: var(--font-head); font-weight: var(--head-w); text-transform: uppercase; line-height: 0.98; padding-top: 0.08em; }
 .label { font-family: var(--font-label); font-weight: 700; text-transform: uppercase; }
+/* Cikkcímek, alcímek, idézetek: úgy jelennek meg, ahogy a szerző beírta (kis- és nagybetűvel) */
+.head.as-typed { text-transform: none; }
 .scroll-x { overflow-x: auto; scrollbar-width: none; }
 .scroll-x::-webkit-scrollbar { display: none; }
 
@@ -232,7 +234,7 @@ img { max-width: 100%; height: auto; }
 .adm-input:focus-visible { outline: none; border-color: var(--text); box-shadow: 4px 4px 0 var(--accent); }
 textarea.adm-input { resize: vertical; }
 select.adm-input { appearance: none; padding-right: 36px; background-image: linear-gradient(45deg, transparent 50%, var(--text) 50%), linear-gradient(135deg, var(--text) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
-.adm-input--title { font-family: var(--font-head); font-weight: var(--head-w); text-transform: uppercase; font-size: 28px; line-height: 1.1; }
+.adm-input--title { font-family: var(--font-head); font-weight: var(--head-w); font-size: 28px; line-height: 1.1; }
 .adm-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px;
   border: 2px solid var(--text); background: transparent; color: var(--text);

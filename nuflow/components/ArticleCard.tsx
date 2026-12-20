@@ -19,7 +19,7 @@ export function ArticleCard({ a, priority }: { a: CardData; priority?: boolean }
       </div>
       <div className="flex flex-1 flex-col gap-2.5 px-5 pb-5 pt-4">
         {a.tags.length > 0 && <p className="m-0 font-label text-xs uppercase text-muted">{a.tags.map((t) => `#${t.name}`).join("  ")}</p>}
-        <h3 className="head card__title m-0 text-2xl">
+        <h3 className="head as-typed card__title m-0 text-2xl">
           <Link href={`/hirek/${a.slug}`} className="card__link">{a.title}</Link>
         </h3>
         <p className="clamp-3 m-0 text-[15px] leading-normal text-muted">{a.lead}</p>

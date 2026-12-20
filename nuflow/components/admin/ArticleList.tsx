@@ -49,7 +49,7 @@ export function ArticleList({ articles, categories }: { articles: ArticleRow[]; 
                     {c && <Sticker category={c} />}
                     {a.featured && <span className="font-label text-[11px] font-bold text-muted">★ KIEMELT</span>}
                   </div>
-                  <Link href={`/admin/cikkek/${a.id}`} className="head card__title text-[22px] leading-[1.05] hover:text-[var(--ttl-hover)]">{a.title}</Link>
+                  <Link href={`/admin/cikkek/${a.id}`} className="head as-typed card__title text-[22px] leading-[1.05] hover:text-[var(--ttl-hover)]">{a.title}</Link>
                   <span className="font-label text-[12px] text-muted">
                     {formatDate(a.publishedAt)} · {a.tagCount} TAG · /hirek/{a.slug}
                   </span>

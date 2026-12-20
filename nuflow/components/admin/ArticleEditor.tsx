@@ -281,7 +281,7 @@ function Preview({
           {category && <Sticker category={category} tilt />}
           {tags.map((t) => <span key={t.id} className="tag-chip">#{t.name}</span>)}
         </div>
-        <h1 className="head m-0 text-[clamp(36px,4.6vw,64px)] leading-[.96]">{draft.title || "[Cím]"}</h1>
+        <h1 className="head as-typed m-0 text-[clamp(36px,4.6vw,64px)] leading-[.96]">{draft.title || "[Cím]"}</h1>
         <p className="m-0 text-[22px] leading-normal text-muted">{draft.lead || "[Lead]"}</p>
         <div className="flex flex-wrap items-center gap-[18px] border-t border-line pt-3.5 font-label text-[13px] text-muted">
           <span>{formatDate(draft.publishedAt)}</span>

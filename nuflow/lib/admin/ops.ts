@@ -70,7 +70,7 @@ function cleanBlocks(input: unknown, resolve: (src: string) => string): Block[] 
         const alt = str(b.alt, 300);
         const caption = str(b.caption, 500);
         if (!src) throw new UserError("Egy képblokkból hiányzik a kép.");
-        if (!alt) throw new UserError("Minden képblokkhoz kell alternatív szöveg (mit ábrázol a kép).");
+        if (!alt) throw new UserError("Minden képblokkhoz kell alt tag (mit ábrázol a kép).");
         out.push({ type: "image", src: resolve(src), alt, ...(caption ? { caption } : {}) });
         break;
       }

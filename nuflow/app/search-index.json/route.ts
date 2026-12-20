@@ -1,5 +1,6 @@
 import { getArticles, getCategories, getTags } from "@/lib/content";
 import { normalize, type SearchDoc } from "@/lib/search";
+import { richToPlain } from "@/lib/richtext";
 
 export const dynamic = "force-static";
 
@@ -10,7 +11,7 @@ export async function GET() {
     const category = cats.find((c) => c.id === a.categoryId);
     if (!category) return [];
     const t = a.tagIds.map((id) => tags.find((x) => x.id === id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
-    const body = a.body.map((b) => ("text" in b ? b.text : "items" in b ? b.items.join(" ") : "caption" in b ? b.caption ?? "" : "")).join(" ");
+    const body = a.body.map((b) => ("text" in b ? richToPlain(b.text) : "items" in b ? b.items.join(" ") : "caption" in b ? b.caption ?? "" : "")).join(" ");
     return [{
       slug: a.slug, title: a.title, lead: a.lead, coverImage: a.coverImage, publishedAt: a.publishedAt, readingTime: a.readingTime,
       category, tags: t.map((x) => ({ id: x.id, name: x.name })),

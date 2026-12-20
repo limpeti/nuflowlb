@@ -3,6 +3,7 @@ import { useState } from "react";
 import { parseYouTubeId, UPLOAD_PREFIX } from "@/lib/admin/shared";
 import type { Block } from "@/lib/types";
 import { adminSrc, type PreparedImage } from "./client";
+import { RichTextarea } from "./RichTextarea";
 import { Field, FileButton } from "./ui";
 
 export type BlockItem = { key: string; block: Block };
@@ -129,9 +130,7 @@ function BlockFields({
 }) {
   switch (b.type) {
     case "paragraph":
-      return (
-        <textarea aria-label="Bekezdés szövege" className="adm-input min-h-[120px] [field-sizing:content]" value={b.text} onChange={(e) => onChange({ ...b, text: e.target.value })} placeholder="Bekezdés szövege…" />
-      );
+      return <RichTextarea label="Bekezdés szövege" value={b.text} onChange={(text) => onChange({ ...b, text })} />;
     case "heading":
       return <input aria-label="Alcím" className="adm-input adm-input--title text-[24px]" value={b.text} onChange={(e) => onChange({ ...b, text: e.target.value })} placeholder="Alcím" />;
     case "list":
@@ -175,7 +174,7 @@ function BlockFields({
             <FileButton label={b.src ? "Kép cseréje" : "Kép kiválasztása"} onFile={async (f) => { const key = await onImage(f); if (key) onChange({ ...b, src: UPLOAD_PREFIX + key }); }} />
           </div>
           <div className="flex flex-col gap-3">
-            <Field label="Alternatív szöveg (kötelező)" hint="Mit ábrázol a kép? A látássérültek és a keresők is ezt olvassák.">
+            <Field label="Alt tag (kötelező)" hint="Mit ábrázol a kép? A képernyőolvasók és a Google is ezt olvassák.">
               {(id) => <input id={id} className="adm-input" value={b.alt} onChange={(e) => onChange({ ...b, alt: e.target.value })} />}
             </Field>
             <Field label="Képaláírás (opcionális)">{(id) => <input id={id} className="adm-input" value={b.caption ?? ""} onChange={(e) => onChange({ ...b, caption: e.target.value })} placeholder="Fotó: …" />}</Field>

@@ -148,7 +148,7 @@ function NewMedia({
         <div className="flex flex-col gap-4">
           <Field label="Cím">{(id) => <input id={id} className="adm-input" value={title} onChange={(e) => setTitle(e.target.value)} />}</Field>
           {kind === "image" && (
-            <Field label="Alternatív szöveg" hint="Mit ábrázol a kép? Üresen a cím lesz.">{(id) => <input id={id} className="adm-input" value={alt} onChange={(e) => setAlt(e.target.value)} />}</Field>
+            <Field label="Alt tag" hint="Mit ábrázol a kép? Üresen a cím lesz.">{(id) => <input id={id} className="adm-input" value={alt} onChange={(e) => setAlt(e.target.value)} />}</Field>
           )}
           <div className="flex flex-col gap-1.5">
             <span className="adm-label">Tagek</span>
@@ -187,7 +187,7 @@ function EditMedia({
           <img src={adminSrc(item.thumbnail)} alt="" className="adm-thumb aspect-[4/3] w-[120px] flex-none" />
           <div className="flex min-w-0 flex-1 flex-col gap-3">
             <Field label="Cím">{(id) => <input id={id} className="adm-input" value={title} onChange={(e) => setTitle(e.target.value)} autoFocus />}</Field>
-            {item.type === "image" && <Field label="Alternatív szöveg">{(id) => <input id={id} className="adm-input" value={alt} onChange={(e) => setAlt(e.target.value)} />}</Field>}
+            {item.type === "image" && <Field label="Alt tag">{(id) => <input id={id} className="adm-input" value={alt} onChange={(e) => setAlt(e.target.value)} />}</Field>}
           </div>
         </div>
         <span className="adm-label">Tagek</span>
