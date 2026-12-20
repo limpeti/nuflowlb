@@ -52,7 +52,7 @@ A design forrása a Claude Design vásznon van; a tokenek a `app/globals.css` el
 - **Műveletek:** `lib/admin/ops.ts` (cikk mentése/törlése, tag mentése cikkekhez rendeléssel/törlése mindenhonnan, média). Kliens–szerver közös típusok: `lib/admin/shared.ts`. Az admin a saját adatait közvetlenül a tárolóból olvassa, nem a `lib/content.ts`-ből (az a build-idejű, nyilvános adatforrás).
 - **Képek:** a böngésző kicsinyíti őket (`prepareImage`, JPEG), a szerkesztőben `upload:<kulcs>` hivatkozásként szerepelnek, a szerver `public/images/cikkek/` vagy `public/images/media/` alá menti őket. Törléskor a kép a repóban marad (a felhasználó kérése). Az admin a képeket a `/admin/api/raw/?p=/images/...` végponton mutatja, így a még ki nem élesedetteket is. A Vercel kéréshatára kb. 4,5 MB.
 - A kategóriák nem szerkeszthetők az adminban, csak választhatók (a felhasználó döntése); a tagek teljesen kezelhetők.
-- **Bekezdésformázás:** a `paragraph` blokk szövegében egyszerű jelölés lehet: `**félkövér**`, `## alcím`, `- felsorolás`, `1. számozott`; a sortörések és üres sorok megmaradnak (`lib/richtext.ts`, megjelenítés: `components/ArticleBody.tsx`, admin gombsor: `components/admin/RichTextarea.tsx`).
+- **Bekezdésformázás:** a `paragraph` blokk szövegében egyszerű jelölés lehet: `**félkövér**`, `## alcím`, `- felsorolás`, `1. számozott`; a sortörések megmaradnak, az üres sor új bekezdést kezd. Bekezdések közti térköz 16px, alcím 30px (`lib/richtext.ts`, megjelenítés: `components/ArticleBody.tsx`, admin gombsor: `components/admin/RichTextarea.tsx`).
 - Admin-stílusok: `.adm-*` osztályok a `globals.css`-ben, ugyanazokkal a tokenekkel; törlés színe `--danger`.
 
 ## Hátralévő tartalmi teendők

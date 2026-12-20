@@ -14,7 +14,7 @@ function Inline({ text }: { text: string }) {
 }
 
 function Heading({ text }: { text: string }) {
-  return <h2 className="head as-typed mt-4 mb-0 text-[44px] leading-none">{text}</h2>;
+  return <h2 className="head as-typed mt-3 -mb-1 text-[30px] leading-[1.05]">{text}</h2>;
 }
 
 function List({ items, ordered }: { items: string[]; ordered?: boolean }) {
@@ -33,7 +33,7 @@ function List({ items, ordered }: { items: string[]; ordered?: boolean }) {
 
 /**
  * Bekezdésblokk: a szövegben lehet alcím (## …), felsorolás (- …, 1. …) és félkövér (**…**);
- * a sortörések és üres sorok megmaradnak. Az első bekezdés iniciálét kap.
+ * a sortörések megmaradnak, az üres sor új bekezdést kezd. Az első bekezdés iniciálét kap.
  */
 function Paragraph({ text, dropCap }: { text: string; dropCap: boolean }) {
   return (
@@ -41,17 +41,20 @@ function Paragraph({ text, dropCap }: { text: string; dropCap: boolean }) {
       {parseRich(text).map((n, k) => {
         if (n.kind === "heading") return <Heading key={k} text={n.text} />;
         if (n.kind === "list") return <List key={k} items={n.items} ordered={n.ordered} />;
-        const first = n.text.charAt(0);
-        if (dropCap && k === 0 && first && first !== "*") {
-          return (
-            <p key={k} className="m-0 whitespace-pre-line">
-              <span aria-hidden className="float-left mr-2.5 mt-1.5 font-head text-[62px] leading-[.85] text-cat-lb">{first}</span>
-              <span className="sr-only">{first}</span>
-              <Inline text={n.text.slice(1)} />
-            </p>
-          );
-        }
-        return <p key={k} className="m-0 whitespace-pre-line"><Inline text={n.text} /></p>;
+        // Üres sor = új bekezdés, ugyanakkora térközzel, mint két bekezdésblokk között.
+        return n.text.split(/\n\s*\n/).map((part, j) => {
+          const first = part.charAt(0);
+          if (dropCap && k === 0 && j === 0 && first && first !== "*") {
+            return (
+              <p key={`${k}-${j}`} className="m-0 whitespace-pre-line">
+                <span aria-hidden className="float-left mr-2.5 mt-1.5 font-head text-[62px] leading-[.85] text-cat-lb">{first}</span>
+                <span className="sr-only">{first}</span>
+                <Inline text={part.slice(1)} />
+              </p>
+            );
+          }
+          return <p key={`${k}-${j}`} className="m-0 whitespace-pre-line"><Inline text={part} /></p>;
+        });
       })}
     </>
   );
@@ -60,7 +63,7 @@ function Paragraph({ text, dropCap }: { text: string; dropCap: boolean }) {
 /** A cikk tartalomblokkjai. Új blokktípus: egy új ág itt és a Block típusban. */
 export function ArticleBody({ blocks }: { blocks: Block[] }) {
   return (
-    <div className="prose-nf flex flex-col gap-[22px]">
+    <div className="prose-nf flex flex-col gap-4">
       {blocks.map((b, i) => {
         switch (b.type) {
           case "paragraph":
