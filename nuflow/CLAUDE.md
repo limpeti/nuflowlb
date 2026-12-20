@@ -53,6 +53,7 @@ A design forrása a Claude Design vásznon van; a tokenek a `app/globals.css` el
 - **Képek:** a böngésző kicsinyíti őket (`prepareImage`, JPEG), a szerkesztőben `upload:<kulcs>` hivatkozásként szerepelnek, a szerver `public/images/cikkek/` vagy `public/images/media/` alá menti őket. Törléskor a kép a repóban marad (a felhasználó kérése). Az admin a képeket a `/admin/api/raw/?p=/images/...` végponton mutatja, így a még ki nem élesedetteket is. A Vercel kéréshatára kb. 4,5 MB.
 - A kategóriák nem szerkeszthetők az adminban, csak választhatók (a felhasználó döntése); a tagek teljesen kezelhetők.
 - **Bekezdésformázás:** a `paragraph` blokk szövegében egyszerű jelölés lehet: `**félkövér**`, `## alcím`, `- felsorolás`, `1. számozott`; a sortörések megmaradnak, az üres sor új bekezdést kezd. Bekezdések közti térköz 16px, alcím 30px (`lib/richtext.ts`, megjelenítés: `components/ArticleBody.tsx`, admin gombsor: `components/admin/RichTextarea.tsx`).
+- **Idézet:** zöld (akcent) függőleges vonal a szöveghasáb bal szélén, félkövér Space Grotesk 30px (a felhasználó kérése, a régi dobozos „ jeles forma helyett).
 - Admin-stílusok: `.adm-*` osztályok a `globals.css`-ben, ugyanazokkal a tokenekkel; törlés színe `--danger`.
 
 ## Hátralévő tartalmi teendők

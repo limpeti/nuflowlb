@@ -156,7 +156,7 @@ function BlockFields({
     case "quote":
       return (
         <div className="flex flex-col gap-3">
-          <textarea aria-label="Idézet szövege" className="adm-input adm-input--title min-h-[90px] text-[24px] [field-sizing:content]" value={b.text} onChange={(e) => onChange({ ...b, text: e.target.value })} placeholder="Idézet" />
+          <textarea aria-label="Idézet szövege" className="adm-input min-h-[90px] border-l-[6px] border-l-[var(--accent)] font-grotesk text-[22px] font-bold leading-snug [field-sizing:content]" value={b.text} onChange={(e) => onChange({ ...b, text: e.target.value })} placeholder="Idézet" />
           <Field label="Forrás (opcionális)">{(id) => <input id={id} className="adm-input" value={b.cite ?? ""} onChange={(e) => onChange({ ...b, cite: e.target.value })} placeholder="pl. Fred Durst, 2000" />}</Field>
         </div>
       );

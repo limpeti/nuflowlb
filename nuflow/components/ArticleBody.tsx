@@ -74,12 +74,12 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
             return <List key={i} items={b.items} ordered={b.ordered} />;
           case "quote":
             return (
-              <figure key={i} className="relative mx-0 my-6 border-t-[6px] border-accent bg-surface px-8 pb-7 pt-9">
-                <span aria-hidden className="absolute -top-[136px] left-5 font-head text-[160px] leading-none text-accent">„</span>
+              // Idézet: zöld függőleges vonal a szöveghasáb bal szélén, mellette félkövér grotesk szöveg.
+              <figure key={i} className="mx-0 my-3 border-l-[6px] border-accent py-1 pl-7">
                 <blockquote className="m-0">
-                  <p className="head as-typed m-0 whitespace-pre-line text-[38px] leading-[1.1]">{b.text}</p>
+                  <p className="m-0 whitespace-pre-line font-grotesk text-[30px] font-bold leading-[1.2] tracking-[-.01em]">{b.text}</p>
                 </blockquote>
-                {b.cite && <figcaption className="mt-4 font-label text-[13px] text-muted">— {b.cite}</figcaption>}
+                {b.cite && <figcaption className="mt-3 font-label text-[13px] text-muted">— {b.cite}</figcaption>}
               </figure>
             );
           case "image":
