@@ -56,3 +56,8 @@ Elvárt funkciók: cikkszerkesztő a blokktípusokkal (paragraph, heading, list,
 - `lib/site.ts`: valódi e-mail cím, Facebook- és Instagram-link.
 - `public/images/`: a generált helykitöltő képek cseréje valódi fotókra; a minta cikkek (`content/articles/`) cseréje vagy törlése.
 - A Rólunk oldal bemutatkozó szövegei (most `[…]` helykitöltők).
+
+## Keresés
+- `/kereses/?q=…` oldal, fejlécben nagyító gomb (mobilon is).
+- Build közben `app/search-index.json/route.ts` készít indexet (cím, lead, kategória, tagek, cikktörzs), a `components/SearchClient.tsx` ebben keres a böngészőben; ékezetfüggetlen (`lib/search.ts`), minden szónak egyeznie kell, címtalálat előrébb.
+- Supabase-re váltáskor az index helyett lehet adatbázis-keresés.

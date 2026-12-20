@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/site";
-import { CloseIcon, FacebookIcon, FlowIcon, InstagramIcon, MenuIcon } from "./Icons";
+import { CloseIcon, FlowIcon, MenuIcon, SearchIcon } from "./Icons";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -88,13 +88,10 @@ export function HeaderBar() {
           </nav>
 
           <div className="ml-auto flex gap-1.5 md:ml-0">
+            <Link href="/kereses/" aria-label="Keresés" title="Keresés" className="grid h-11 w-11 place-items-center border-2 border-chrome-line" aria-current={pathname.startsWith("/kereses") ? "page" : undefined}>
+              <SearchIcon />
+            </Link>
             <ThemeToggle />
-            <a href={site.social.facebook} aria-label="NuFlow a Facebookon" className="hidden h-11 w-11 place-items-center border-2 border-chrome-line md:grid" rel="noopener" target="_blank">
-              <FacebookIcon />
-            </a>
-            <a href={site.social.instagram} aria-label="NuFlow az Instagramon" className="hidden h-11 w-11 place-items-center border-2 border-chrome-line md:grid" rel="noopener" target="_blank">
-              <InstagramIcon />
-            </a>
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
@@ -137,10 +134,6 @@ export function HeaderBar() {
                   );
                 })}
               </nav>
-              <div className="mt-4 flex gap-2.5">
-                <a href={site.social.facebook} target="_blank" rel="noopener" className="label flex min-h-11 flex-1 items-center justify-center gap-2 border-2 border-chrome-line text-xs"><FacebookIcon size={16} />Facebook</a>
-                <a href={site.social.instagram} target="_blank" rel="noopener" className="label flex min-h-11 flex-1 items-center justify-center gap-2 border-2 border-chrome-line text-xs"><InstagramIcon size={16} />Instagram</a>
-              </div>
             </div>
           </>
         )}

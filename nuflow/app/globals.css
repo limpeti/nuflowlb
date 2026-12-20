@@ -230,3 +230,9 @@ img { max-width: 100%; height: auto; }
 
 /* Grain: a Tweaks panel kapcsolja (data-grain) és állítja (--grain-strength) */
 [data-grain="on"] { --grain: calc(var(--grain-strength, .45) * .32); }
+
+/* Keresőmező: a böngésző saját kék X-e helyett a saját "Törlés" gombunk */
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+/* a mező kerete maga a fókuszjelzés, ezért nem kell külön gyűrű */
+.search-input:focus-visible { outline: none; }
+form[role="search"]:focus-within { box-shadow: 6px 6px 0 var(--accent), 0 0 0 2px var(--accent); }

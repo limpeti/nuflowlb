@@ -50,3 +50,7 @@ export const FlowIcon = ({ size = 17, className = "" }: P) => (
     <path d="M8.5 15.5q3.5 2.8 7 0" />
   </svg>
 );
+
+export const SearchIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)} strokeWidth={2.2} strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+);
