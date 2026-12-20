@@ -64,5 +64,11 @@
     "name": "Klip",
     "slug": "klip",
     "categoryId": null
+  },
+  {
+    "id": "kollab",
+    "name": "kollab",
+    "slug": "kollab",
+    "categoryId": "limpbizkit"
   }
 ]
