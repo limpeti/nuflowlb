@@ -9,11 +9,8 @@ import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/jetbrains-mono/700.css";
 import "@fontsource/space-grotesk/500.css";
 import "@fontsource/space-grotesk/700.css";
-import { Footer } from "@/components/Footer";
-import { HeaderBar } from "@/components/HeaderBar";
-import { Ticker } from "@/components/Ticker";
+import { showTweaks } from "@/components/SiteChrome";
 import { themeInitScript } from "@/lib/theme";
-import { TweaksPanel } from "@/components/TweaksPanel";
 import { site } from "@/lib/site";
 import { tweaksInitScript } from "@/lib/tweaks-config";
 import "./globals.css";
@@ -27,10 +24,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0b0b0c", width: "device-width", initialScale: 1 };
 
-// A Tweaks panel élesben rejtett; fejlesztés közben (npm run dev) látszik.
-// Élesben is bekapcsolható: NEXT_PUBLIC_SHOW_TWEAKS=true környezeti változóval.
-const showTweaks = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_TWEAKS === "true";
-
+// A ticker, a fejléc és a lábléc az app/(site)/layout.tsx-ben van; az /admin saját keretet kap.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="hu" data-theme="light" data-density="compact" data-card="plain" data-anim="on" data-grain="off" suppressHydrationWarning>
@@ -38,15 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {showTweaks && <script dangerouslySetInnerHTML={{ __html: tweaksInitScript() }} />}
       </head>
-      <body>
-        <a href="#tartalom" className="skip-link">Ugrás a tartalomra</a>
-        <div className="grain" aria-hidden />
-        <Ticker />
-        <HeaderBar />
-        <div id="tartalom">{children}</div>
-        <Footer />
-        {showTweaks && <TweaksPanel />}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

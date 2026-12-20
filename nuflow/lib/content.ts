@@ -3,7 +3,8 @@
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
-import type { Article, Block, Category, MediaItem, Tag } from "./types";
+import { estimateReadingTime } from "./reading";
+import type { Article, Category, MediaItem, Tag } from "./types";
 
 const ROOT = path.join(process.cwd(), "content");
 const readJson = <T,>(file: string): T => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8")) as T;
@@ -25,14 +26,7 @@ function load() {
   return cache;
 }
 
-export function estimateReadingTime(body: Block[]): number {
-  const words = body
-    .map((b) => ("text" in b ? b.text : "items" in b ? b.items.join(" ") : ""))
-    .join(" ")
-    .split(/\s+/)
-    .filter(Boolean).length;
-  return Math.max(1, Math.round(words / 200));
-}
+export { estimateReadingTime };
 
 export async function getCategories(): Promise<Category[]> {
   return load().categories;

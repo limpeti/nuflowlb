@@ -1,15 +1,25 @@
 import type { NextConfig } from "next";
 
-// Statikus export: `npm run build` után az `out/` mappa egy kész weboldal (index.html + fájlok),
-// ami bármilyen tárhelyre feltölthető FTP-vel. Ha később szerver kell (admin, Supabase-írás),
-// vedd ki az `output: "export"` sort, és telepítsd Vercelre.
+// Vercelen fut. A nyilvános oldalak build közben statikus HTML-ként készülnek el (generateStaticParams),
+// csak az /admin és az /admin/api végpontok futnak szerveren (a GitHub-token így soha nem jut a böngészőbe).
+// Az `output: "export"` ezért nincs beállítva: statikus exportban nem lehetne szerveroldali admin.
 const nextConfig: NextConfig = {
-  output: "export",
-  trailingSlash: true, // /media/ → media/index.html: sima tárhelyen is működik
+  trailingSlash: true,
   images: {
-    unoptimized: true, // statikus exportnál nincs képoptimalizáló szerver
-    // Később, szerveres üzemben: Supabase Storage domain, pl.
-    // remotePatterns: [{ protocol: "https", hostname: "<projekt>.supabase.co", pathname: "/storage/v1/object/public/**" }],
+    unoptimized: true, // a képek úgy mennek ki, ahogy a repóban vannak (az admin feltöltéskor kicsinyít)
+  },
+  async headers() {
+    return [
+      {
+        source: "/admin/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "same-origin" },
+          { key: "Cache-Control", value: "no-store" },
+        ],
+      },
+    ];
   },
 };
 

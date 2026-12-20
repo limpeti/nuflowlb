@@ -5,10 +5,11 @@ Magyar Limp Bizkit rajongói portál, nu metal és rap témákkal (nuflow.hu). A
 ## Stack és parancsok
 
 - Next.js 16 (App Router) + TypeScript + Tailwind CSS v4, React 19. A dinamikus útvonalakon a `params` Promise (`const { slug } = await params`).
-- Statikus export (`output: "export"`, `trailingSlash: true`, `images.unoptimized`) – Vercelen fut, GitHubról épül.
+- Vercelen fut, GitHubról épül (Root Directory: `nuflow`). NINCS `output: "export"`: a nyilvános oldalak SSG-vel statikusak (`generateStaticParams`, `dynamicParams = false`), csak az `/admin` fut szerveren. `trailingSlash: true`, `images.unoptimized`.
 - Fontok helyben, `@fontsource` csomagokból (`app/layout.tsx`), nem `next/font/google`.
 - `npm run dev` · `npm run build` (kimenet: `out/`) · `npm run lint` (= `tsc --noEmit`).
-- Környezeti változók: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_FB_APP_ID` (lásd `.env.example`).
+- Környezeti változók: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_FB_APP_ID`, az adminhoz `ADMIN_PASSWORD`, `SESSION_SECRET`, `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_BRANCH`, `GITHUB_DIR` (lásd `.env.example`).
+- Útvonal-csoportok: a nyilvános oldalak az `app/(site)/` alatt vannak (keretük: `components/SiteChrome.tsx`), a gyökér `app/layout.tsx` csak a html/body + fontok + előtöltő szkriptek.
 
 ## Felépítés – a lényeg
 
@@ -17,7 +18,7 @@ Magyar Limp Bizkit rajongói portál, nu metal és rap témákkal (nuflow.hu). A
 - **Tartalom:** `content/categories.json`, `tags.json`, `media.json`, `articles/*.json`. Típusok: `lib/types.ts`. Kategória és tag bővítése kódmódosítás nélkül, csak JSON-nal kell hogy működjön.
 - **Menü:** `lib/site.ts` `nav` tömb. **Tweaks panel:** `lib/tweaks-config.ts` `TWEAKS` tömb (új beállítás = új elem). Élesben rejtett, csak `npm run dev` alatt látszik (vagy `NEXT_PUBLIC_SHOW_TWEAKS=true`).
 - **SEO:** `lib/seo.ts` (metaadat, Open Graph `hu_HU`, Twitter Card, JSON-LD: Organization/WebSite, NewsArticle, BreadcrumbList); `app/sitemap.ts`, `app/robots.ts`.
-- **URL-ek:** `/` (Hírek), `/hirek/kategoria/[slug]`, `/hirek/tag/[slug]`, `/hirek/[slug]`, `/media`, `/rolunk`. A `/admin` helye fenntartva (robots tiltja).
+- **URL-ek:** `/` (Hírek), `/hirek/kategoria/[slug]`, `/hirek/tag/[slug]`, `/hirek/[slug]`, `/media`, `/rolunk`, `/admin` (robots tiltja, noindex).
 
 ## Design-szabályok (a felhasználóval kialakítva – ne térj el tőlük kérés nélkül)
 
@@ -43,13 +44,15 @@ A design forrása a Claude Design vásznon van; a tokenek a `app/globals.css` el
 - Mobile-first; a Facebook in-app böngészőben is működjön (pl. `100dvh`, sharer link a megosztáshoz).
 - Szerzői jog: a Limp Bizkit hivatalos logóját és promófotóit ne generáld és ne töltsd le; a képek saját vagy engedélyezett fotók. Hírszöveget ne másolj át más oldalról, saját szavakkal írd.
 
-## Következő lépés: admin felület
+## Admin felület (GitHub-alapú, elkészült)
 
-Még nincs eldöntve, melyik legyen (kérdezd meg a felhasználót):
-1. **GitHub-alapú admin** – a cikkek JSON-fájlként a repóba kerülnek, a Vercel 1–2 perc alatt újraépít. Nem kell adatbázis.
-2. **Supabase** – adatbázis + Storage a képeknek, azonnali megjelenés, több szerző. Ehhez az `output: "export"` sort ki kell venni a `next.config.ts`-ből (szerveres üzem a Vercelen), és a `lib/content.ts` függvényeit Supabase-lekérdezésre kell cserélni.
-
-Elvárt funkciók: cikkszerkesztő a blokktípusokkal (paragraph, heading, list, quote, image, youtube), slug automatikus javaslata a címből (kézzel felülírható), kategória- és tagkezelés, képfeltöltés, előnézet.
+- **Oldalak:** `/admin` (cikklista), `/admin/cikkek/uj`, `/admin/cikkek/[id]`, `/admin/tagek`, `/admin/media`, `/admin/belepes`. Kliens-komponensek: `components/admin/`.
+- **Belépés:** egy jelszó (`ADMIN_PASSWORD`) → HMAC-aláírt httpOnly süti (`SESSION_SECRET`, 7 nap, path `/admin`). Minden oldal `requireAdminPage()`-et, minden API `guardApi()`-t hív (süti + Origin-ellenőrzés). `lib/admin/auth.ts`.
+- **Tároló:** `lib/admin/store.ts`. GitHub módban a tartalmat a repó aktuális állapotából olvassa (GraphQL), a mentés EGY commit a Git Data API-val (blob → tree → commit → ref), ütközésnél újrapróbál. `GITHUB_TOKEN` nélkül, `npm run dev` alatt **helyi mód**: a projekt fájljait írja. Az útvonalak a Next-projekt gyökeréhez képest értendők; a repóbeli előtagot a `GITHUB_DIR` adja.
+- **Műveletek:** `lib/admin/ops.ts` (cikk mentése/törlése, tag mentése cikkekhez rendeléssel/törlése mindenhonnan, média). Kliens–szerver közös típusok: `lib/admin/shared.ts`. Az admin a saját adatait közvetlenül a tárolóból olvassa, nem a `lib/content.ts`-ből (az a build-idejű, nyilvános adatforrás).
+- **Képek:** a böngésző kicsinyíti őket (`prepareImage`, JPEG), a szerkesztőben `upload:<kulcs>` hivatkozásként szerepelnek, a szerver `public/images/cikkek/` vagy `public/images/media/` alá menti őket. Törléskor a kép a repóban marad (a felhasználó kérése). Az admin a képeket a `/admin/api/raw/?p=/images/...` végponton mutatja, így a még ki nem élesedetteket is. A Vercel kéréshatára kb. 4,5 MB.
+- A kategóriák nem szerkeszthetők az adminban, csak választhatók (a felhasználó döntése); a tagek teljesen kezelhetők.
+- Admin-stílusok: `.adm-*` osztályok a `globals.css`-ben, ugyanazokkal a tokenekkel; törlés színe `--danger`.
 
 ## Hátralévő tartalmi teendők
 
@@ -61,3 +64,6 @@ Elvárt funkciók: cikkszerkesztő a blokktípusokkal (paragraph, heading, list,
 - `/kereses/?q=…` oldal, fejlécben nagyító gomb (mobilon is).
 - Build közben `app/search-index.json/route.ts` készít indexet (cím, lead, kategória, tagek, cikktörzs), a `components/SearchClient.tsx` ebben keres a böngészőben; ékezetfüggetlen (`lib/search.ts`), minden szónak egyeznie kell, címtalálat előrébb.
 - Supabase-re váltáskor az index helyett lehet adatbázis-keresés.
+
+## Később: Supabase (ha egyszer kell)
+Azonnali megjelenés vagy több szerző esetén: a `lib/content.ts` függvényei Supabase-lekérdezésre cserélhetők, az admin `store.ts`-e pedig egy harmadik tárolóval bővíthető.
