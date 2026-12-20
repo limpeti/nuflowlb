@@ -11,7 +11,7 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
           case "paragraph":
             return i === 0 ? (
               <p key={i} className="m-0">
-                <span aria-hidden className="float-left mr-3 mt-2 font-head text-[96px] leading-[.8] text-cat-lb">{b.text.charAt(0)}</span>
+                <span aria-hidden className="float-left mr-2.5 mt-1.5 font-head text-[62px] leading-[.85] text-cat-lb">{b.text.charAt(0)}</span>
                 <span className="sr-only">{b.text.charAt(0)}</span>
                 {b.text.slice(1)}
               </p>

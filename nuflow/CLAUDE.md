@@ -15,7 +15,7 @@ Magyar Limp Bizkit rajongói portál, nu metal és rap témákkal (nuflow.hu). A
 - **Adatelérés csak a `lib/content.ts`-en át.** A komponensek soha nem olvassák közvetlenül a `content/` JSON-okat. Ez az absztrakció teszi lehetővé, hogy a forrás később Supabase legyen a komponensek módosítása nélkül.
 - **Slug:** mindig a `lib/slug.ts` `slugify` / `uniqueSlug` függvényével (magyar ékezetek: á→a, ő→o, ű→u …).
 - **Tartalom:** `content/categories.json`, `tags.json`, `media.json`, `articles/*.json`. Típusok: `lib/types.ts`. Kategória és tag bővítése kódmódosítás nélkül, csak JSON-nal kell hogy működjön.
-- **Menü:** `lib/site.ts` `nav` tömb. **Tweaks panel:** `lib/tweaks-config.ts` `TWEAKS` tömb (új beállítás = új elem).
+- **Menü:** `lib/site.ts` `nav` tömb. **Tweaks panel:** `lib/tweaks-config.ts` `TWEAKS` tömb (új beállítás = új elem). Élesben rejtett, csak `npm run dev` alatt látszik (vagy `NEXT_PUBLIC_SHOW_TWEAKS=true`).
 - **SEO:** `lib/seo.ts` (metaadat, Open Graph `hu_HU`, Twitter Card, JSON-LD: Organization/WebSite, NewsArticle, BreadcrumbList); `app/sitemap.ts`, `app/robots.ts`.
 - **URL-ek:** `/` (Hírek), `/hirek/kategoria/[slug]`, `/hirek/tag/[slug]`, `/hirek/[slug]`, `/media`, `/rolunk`. A `/admin` helye fenntartva (robots tiltja).
 
@@ -24,8 +24,8 @@ Magyar Limp Bizkit rajongói portál, nu metal és rap témákkal (nuflow.hu). A
 A design forrása a Claude Design vásznon van; a tokenek a `app/globals.css` elején. Minden érték CSS változó – új színt, méretet ne égess be, hanem tokent használj.
 
 - **Téma:** alapból világos (`--bg #f1efe9`, `--surface #e4e1d8`, `--text #0f0f10`, `--muted #55555b`, `--line #c9c5b9`). Van sötét téma is (`[data-theme="dark"]`).
-- **Fejléc és lábléc mindig fekete** (`--chrome-*`), világos témában is. A „Friss” ticker sávja `--ticker-bg #2d2e28`, hoverre megáll.
-- **Színek:** akcent `#1ca3a6` (türkiz), Limp Bizkit `#c20a0a`, Nu Metal `#b4b3ff`, Rap `#23be3d`. Színes kitöltésen mindig sötét szöveg (`--ink`).
+- **Fejléc és lábléc mindig fekete** (`--chrome-*`), világos témában is. A „Friss” ticker sávja `--ticker-bg #292929`, hoverre megáll.
+- **Színek:** akcent `#c1d750` (lime), Limp Bizkit `#c20a0a`, Nu Metal `#b4b3ff`, Rap `#ff9500` (narancs). Kártyastílus: sima (hoverre emelkedés + lágy árnyék). Logó: NUFLOW, a „NU” akcentszínű, döntött dobozban. Világos/sötét téma gomb a fejlécben (alap: világos). Színes kitöltésen mindig sötét szöveg (`--ink`).
 - **Kategóriamatricák:** a Limp Bizkit az „alap” kategória (a hírek ~80%-a), ezért **fekete matrica kis piros négyzettel, egyenesen**. A Nu Metal és a Rap kitöltött, színes, **−2°-ban döntött** matricát kap. Ne legyen minden kártyán piros címke.
 - **Cím-hover: piros** (`--ttl-hover`, a `--cat-lb`-ből; világos témán sötétebb). Aláhúzásos hover NEM kell – a felhasználó kifejezetten elutasította.
 - **Hírrács:** egyforma kártyák (nincs dupla széles/magas), 16:9 kép, lead max. 3 sor, dátum + olvasási idő alul egy vonalban; 1 → 2 (768) → 3 (1024) → 4 (1200) oszlop.
@@ -56,4 +56,3 @@ Elvárt funkciók: cikkszerkesztő a blokktípusokkal (paragraph, heading, list,
 - `lib/site.ts`: valódi e-mail cím, Facebook- és Instagram-link.
 - `public/images/`: a generált helykitöltő képek cseréje valódi fotókra; a minta cikkek (`content/articles/`) cseréje vagy törlése.
 - A Rólunk oldal bemutatkozó szövegei (most `[…]` helykitöltők).
-- Eldönteni, hogy a Tweaks gomb élesben is látsszon-e (`<TweaksPanel />` az `app/layout.tsx`-ben).

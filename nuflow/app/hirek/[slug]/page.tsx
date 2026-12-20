@@ -37,18 +37,15 @@ export default async function ArticlePage({ params }: Props) {
   const { a, category, tags } = d;
   const [related, fresh, categories] = await Promise.all([getRelatedArticles(a, 3), getArticles({ limit: 5 }), getCategories()]);
   const freshOther = fresh.filter((f) => f.id !== a.id).slice(0, 4);
-  const crumbs: Crumb[] = [
-    { name: "Home", href: "/" },
-    { name: "Hírek", href: "/" },
-    ...(category ? [{ name: category.name, href: `/hirek/kategoria/${category.slug}` }] : []),
-    { name: a.title },
-  ];
+  // Rövid morzsamenü: Home / kategória (a cím már ott van alatta, a Hírek = főoldal).
+  const crumbs: Crumb[] = [{ name: "Home", href: "/" }, ...(category ? [{ name: category.name, href: `/hirek/kategoria/${category.slug}` }] : [])];
+  const ldCrumbs: Crumb[] = [...crumbs, { name: a.title }];
   const url = absoluteUrl(`/hirek/${a.slug}`);
   const catOf = (id: string) => categories.find((c) => c.id === id);
 
   return (
     <main className="mx-auto max-w-[1240px] px-6 pb-24 pt-3.5">
-      <JsonLd data={[newsArticleLd(a, category, tags), breadcrumbLd(crumbs, `/hirek/${a.slug}`)]} />
+      <JsonLd data={[newsArticleLd(a, category, tags), breadcrumbLd(ldCrumbs, `/hirek/${a.slug}`)]} />
       <Breadcrumbs items={crumbs} />
       <article>
         <header className="mb-9 flex max-w-[980px] flex-col gap-4">
@@ -65,7 +62,6 @@ export default async function ArticlePage({ params }: Props) {
           <h1 className="head m-0 text-[clamp(36px,4.6vw,68px)] leading-[.96]">{a.title}</h1>
           <p className="m-0 text-[22px] leading-normal text-muted">{a.lead}</p>
           <div className="flex flex-wrap items-center gap-[18px] border-t border-line pt-3.5 font-label text-[13px] text-muted">
-            <span className="text-text">{a.author}</span>
             <time dateTime={a.publishedAt}>{formatDate(a.publishedAt)}</time>
             <span>{a.readingTime} PERC OLVASÁS</span>
           </div>

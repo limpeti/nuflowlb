@@ -52,11 +52,11 @@ public/                   helykitöltő képek (cseréld saját vagy engedélyez
 
 Minden szín, font és méret CSS változó a `app/globals.css` elején (`--bg`, `--accent`, `--cat-lb`, `--cat-nm`, `--cat-rap`, `--ticker-bg`, `--gap`, `--chip` …). Tailwindben is elérhetők (`bg-surface`, `text-muted`, `border-line`, `font-head` …). A sötét téma a `[data-theme="dark"]` blokk.
 
-Alapértékek: világos téma, akcent `#1ca3a6`, Limp Bizkit `#c20a0a`, Nu Metal `#b4b3ff`, Rap `#23be3d`, Friss-sáv `#2d2e28`, kompakt rács, S méretű matricák/szűrőgombok/tagek. A cím-hover piros (`--ttl-hover`).
+Alapértékek: világos téma, akcent `#c1d750`, Limp Bizkit `#c20a0a`, Nu Metal `#b4b3ff`, Rap `#ff9500`, Friss-sáv `#292929`, kompakt rács, sima kártyastílus, S méretű matricák/szűrőgombok/tagek. A cím-hover piros (`--ttl-hover`).
 
 ## Tweaks panel
 
-A jobb alsó sarokban lévő gomb. A beállítások a böngésző localStorage-ében maradnak. A panel a `lib/tweaks-config.ts` tömbjéből épül fel: új beállítás = egy új elem, megadva, melyik CSS-változót vagy `<html>` attribútumot írja. Élesben elrejthető, ha kiveszed a `<TweaksPanel />` sort a `app/layout.tsx`-ből.
+A jobb alsó sarokban lévő gomb. A beállítások a böngésző localStorage-ében maradnak. A panel a `lib/tweaks-config.ts` tömbjéből épül fel: új beállítás = egy új elem, megadva, melyik CSS-változót vagy `<html>` attribútumot írja. Élesben rejtett: csak fejlesztés közben (`npm run dev`) látszik. Ha élesben is kell, állítsd be a `NEXT_PUBLIC_SHOW_TWEAKS=true` környezeti változót (Vercelen: Settings → Environment Variables).
 
 ## Új cikk hozzáadása
 
@@ -83,4 +83,3 @@ Kódmódosítás nélkül, csak JSON-szerkesztéssel:
 ## SEO és Facebook
 
 Oldalanként egyedi title, description, canonical; teljes Open Graph (`og:locale = hu_HU`, cikkeknél `article:published_time`, `article:section`, `article:tag`), Twitter Card, `fb:app_id` (a `NEXT_PUBLIC_FB_APP_ID` változóból). A Facebook-megosztás a sharer linket használja, ez a Facebook in-app böngészőjében is működik.
-..

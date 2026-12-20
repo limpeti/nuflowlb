@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { FacebookIcon, FlowIcon, InstagramIcon, MailIcon } from "./Icons";
+import { Logo } from "./Logo";
 
 export function Footer() {
   const row = "footer-link flex min-h-8 items-center gap-3.5 font-label text-sm";
@@ -10,7 +11,7 @@ export function Footer() {
         <span aria-hidden className="hidden md:block" />
         <div className="mx-auto flex max-w-[460px] flex-col items-center gap-2.5">
           <Link href="/" className="font-head text-[52px] uppercase leading-none" aria-label="NuFlow – főoldal">
-            Nu<span className="text-accent">Flow</span>
+            <Logo />
           </Link>
           <p className="m-0 text-chrome-muted">
             Hangos, nyers, magyarul. limpbizkit, nu metal és rap –<br />

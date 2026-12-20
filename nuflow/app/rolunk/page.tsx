@@ -1,5 +1,5 @@
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FacebookIcon, InstagramIcon, MailIcon } from "@/components/Icons";
+import { ContactForm } from "@/components/ContactForm";
 import { getCategories } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -14,8 +14,9 @@ export default async function AboutPage() {
     <main className="mx-auto max-w-[1240px] px-6 pb-24 pt-3.5">
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Rólunk" }]} />
       <section className="relative mb-14 overflow-hidden border-b-[3px] border-text pb-8">
-        <span className="inline-block -rotate-2 bg-accent px-3 py-1 font-label text-xs font-bold text-ink">RAJONGÓKTÓL RAJONGÓKNAK</span>
-        <h1 className="head mb-0 mt-4 text-[clamp(44px,6vw,88px)] leading-[.9]">Rólunk</h1>
+        <span aria-hidden className="pointer-events-none absolute -right-5 -top-2.5 font-head text-[260px] leading-[.8] text-transparent" style={{ WebkitTextStroke: "2px var(--line)" }}>HU</span>
+        <span className="relative inline-block -rotate-2 bg-accent px-3 py-1 font-label text-xs font-bold text-ink">RAJONGÓKTÓL RAJONGÓKNAK</span>
+        <h1 className="head relative mb-0 mt-4 text-[clamp(44px,6vw,88px)] leading-[.9]">Rólunk</h1>
       </section>
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_1fr]">
         <div className="flex max-w-[680px] flex-col gap-5 text-lg">
@@ -31,24 +32,14 @@ export default async function AboutPage() {
             ))}
           </div>
         </div>
-        <aside aria-label="Elérhetőségek" className="flex flex-col gap-6">
+        <aside aria-label="Elérhetőségek és kapcsolat" className="flex flex-col gap-6">
           <div className="flex flex-col gap-3 bg-surface p-6" style={{ boxShadow: "7px 7px 0 var(--accent)" }}>
             <h2 className="head m-0 text-[32px]">Elérhetőség</h2>
-            <a href={site.email ? `mailto:${site.email}` : "#"} className={row}><span className="flex items-center gap-3"><MailIcon />E-mail</span><span>{site.email || "[E-MAIL CÍM]"} ↗</span></a>
-            <a href={site.social.facebook} className={row} target="_blank" rel="noopener"><span className="flex items-center gap-3"><FacebookIcon size={17} />Facebook</span><span>[FB OLDAL] ↗</span></a>
-            <a href={site.social.instagram} className={row} target="_blank" rel="noopener"><span className="flex items-center gap-3"><InstagramIcon size={17} />Instagram</span><span>[@INSTAGRAM] ↗</span></a>
+            <a href={site.email ? `mailto:${site.email}` : "#"} className={row}><span>E-mail</span><span>{site.email || "[E-MAIL CÍM]"} ↗</span></a>
+            <a href={site.social.facebook} className={row} target="_blank" rel="noopener"><span>Facebook</span><span>[FB OLDAL] ↗</span></a>
+            <a href={site.social.instagram} className={`${row} border-b-0`} target="_blank" rel="noopener"><span>Instagram</span><span>[@INSTAGRAM] ↗</span></a>
           </div>
-          <div className="flex flex-col gap-3">
-            <h2 className="head m-0 text-[32px]">Írj nekünk</h2>
-            <p className="m-0 text-muted">Hírtipp, fotó, koncertbeszámoló vagy csak egy jó sztori? Írj e-mailt, vagy keress minket Facebookon.</p>
-            <a
-              href={site.email ? `mailto:${site.email}?subject=${encodeURIComponent("NuFlow – üzenet")}` : site.social.facebook}
-              className="head inline-flex min-h-[52px] items-center self-start border-[3px] border-ink bg-accent px-8 text-[22px] text-ink"
-              style={{ boxShadow: "5px 5px 0 var(--text)" }}
-            >
-              Üzenek →
-            </a>
-          </div>
+          <ContactForm email={site.email} />
         </aside>
       </div>
     </main>

@@ -23,10 +23,10 @@
   --line: #c9c5b9;
 
   /* Akcent és kategóriák */
-  --accent: #1ca3a6;
+  --accent: #c1d750;
   --cat-lb: #c20a0a;
   --cat-nm: #b4b3ff;
-  --cat-rap: #23be3d;
+  --cat-rap: #ff9500;
   --ink: #0b0b0c; /* szöveg színes kitöltésen (matricák, gombok) */
 
   /* Fekete „keret”: fejléc, lábléc – mindkét témában sötét */
@@ -35,7 +35,7 @@
   --chrome-text: #ededed;
   --chrome-muted: #8a8a8f;
   --chrome-line: #2a2a2f;
-  --ticker-bg: #2d2e28;
+  --ticker-bg: #292929;
   --ticker-text: #ededed;
 
   /* Interakció */
@@ -156,11 +156,12 @@ img { max-width: 100%; height: auto; }
 
 /* Kategória-szűrő gomb */
 .filter-btn {
-  flex: none; min-height: max(44px, calc(48px * var(--fb))); display: inline-flex; align-items: center;
+  position: relative; flex: none; min-height: calc(48px * var(--fb)); display: inline-flex; align-items: center;
   padding: calc(6px * var(--fb)) calc(20px * var(--fb));
   font-family: var(--font-head); font-weight: var(--head-w); font-size: calc(22px * var(--fb)); letter-spacing: .03em; text-transform: uppercase;
   border: 3px solid var(--btn-color); background: transparent; color: var(--text); white-space: nowrap;
 }
+.filter-btn::after { content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)) 0; /* legalább 44px magas érintési terület */ }
 .filter-btn[aria-current="page"] { background: var(--btn-color); color: var(--ink); transform: rotate(-2deg); box-shadow: 4px 4px 0 var(--text); }
 .filter-btn:hover { animation: nf-glitch .3s steps(3) 2; }
 @keyframes nf-glitch {

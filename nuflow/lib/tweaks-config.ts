@@ -10,16 +10,16 @@ export type Tweak =
   | { key: string; label: string; type: "range"; min: number; max: number; step: number; default: number; apply: TweakApply[] };
 
 export const TWEAKS: Tweak[] = [
-  { key: "accent", label: "Akcentszín", type: "swatch", options: ["#1ca3a6", "#b6ff00", "#ff8a00", "#ff4fd8", "#ffc400"], default: "#1ca3a6", apply: [{ cssVar: "--accent" }] },
+  { key: "accent", label: "Akcentszín", type: "swatch", options: ["#c1d750", "#1ca3a6", "#ff8a00", "#ff4fd8", "#ffc400"], default: "#c1d750", apply: [{ cssVar: "--accent" }] },
   { key: "catLb", label: "Limp Bizkit szín", type: "color", default: "#c20a0a", apply: [{ cssVar: "--cat-lb" }] },
   { key: "catNm", label: "Nu Metal szín", type: "color", default: "#b4b3ff", apply: [{ cssVar: "--cat-nm" }] },
-  { key: "catRap", label: "Rap szín", type: "color", default: "#23be3d", apply: [{ cssVar: "--cat-rap" }] },
-  { key: "tickerBg", label: "Friss-sáv színe", type: "swatch", options: ["#2d2e28", "#0b0b0c", "#b6ff00", "#c20a0a", "#ededed"], default: "#2d2e28", apply: [{ cssVar: "--ticker-bg" }, { cssVar: "--ticker-text", map: { "#b6ff00": "#0b0b0c", "#ededed": "#0b0b0c" } }] },
+  { key: "catRap", label: "Rap szín", type: "color", default: "#ff9500", apply: [{ cssVar: "--cat-rap" }] },
+  { key: "tickerBg", label: "Friss-sáv színe", type: "swatch", options: ["#292929", "#0b0b0c", "#b6ff00", "#c20a0a", "#ededed"], default: "#292929", apply: [{ cssVar: "--ticker-bg" }, { cssVar: "--ticker-text", map: { "#b6ff00": "#0b0b0c", "#ededed": "#0b0b0c" } }] },
   { key: "theme", label: "Téma", type: "seg", options: [["light", "Világos"], ["dark", "Sötét"]], default: "light", apply: [{ attr: "data-theme" }] },
   { key: "grainOn", label: "Grain overlay", type: "toggle", default: false, apply: [{ attr: "data-grain" }] },
   { key: "grain", label: "Grain erőssége", type: "range", min: 0, max: 1, step: 0.05, default: 0.45, apply: [{ cssVar: "--grain-strength" }] },
   { key: "density", label: "Hírrács sűrűsége", type: "seg", options: [["compact", "Kompakt"], ["normal", "Normál"], ["spacious", "Tágas"]], default: "compact", apply: [{ attr: "data-density" }] },
-  { key: "cardStyle", label: "Kártyastílus", type: "seg", options: [["offset", "Offset"], ["plain", "Sima"], ["frame", "Keretes"]], default: "offset", apply: [{ attr: "data-card" }] },
+  { key: "cardStyle", label: "Kártyastílus", type: "seg", options: [["offset", "Offset"], ["plain", "Sima"], ["frame", "Keretes"]], default: "plain", apply: [{ attr: "data-card" }] },
   { key: "sticker", label: "Matricaméret", type: "seg", options: [["S", "S"], ["M", "M"], ["L", "L"], ["XL", "XL"]], default: "S", apply: [{ cssVar: "--chip", map: { S: "0.85", M: "1", L: "1.3", XL: "1.6" } }] },
   { key: "filterSize", label: "Szűrőgombok", type: "seg", options: [["S", "S"], ["M", "M"], ["L", "L"]], default: "S", apply: [{ cssVar: "--fb", map: { S: "0.68", M: "0.82", L: "1" } }] },
   { key: "tagSize", label: "Tagek", type: "seg", options: [["S", "S"], ["M", "M"], ["L", "L"]], default: "S", apply: [{ cssVar: "--tg", map: { S: "0.85", M: "1", L: "1.25" } }] },

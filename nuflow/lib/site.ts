@@ -3,7 +3,7 @@
 export const site = {
   name: "NuFlow",
   title: "NuFlow – Magyar Limp Bizkit és Nu Metal/Rap portál",
-  tagline: "limpbizkit és NuMetal/Rap portál",
+  tagline: "Limpbizkit | NuMetal/Rap portál",
   subTagline: "Amitől igazán flowba jövünk",
   description:
     "Magyar Limp Bizkit rajongói portál: hírek, lemezek, koncertek, nu metal és rap – magyarul, rajongóktól rajongóknak.",

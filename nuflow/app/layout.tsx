@@ -12,6 +12,7 @@ import "@fontsource/space-grotesk/700.css";
 import { Footer } from "@/components/Footer";
 import { HeaderBar } from "@/components/HeaderBar";
 import { Ticker } from "@/components/Ticker";
+import { themeInitScript } from "@/lib/theme";
 import { TweaksPanel } from "@/components/TweaksPanel";
 import { site } from "@/lib/site";
 import { tweaksInitScript } from "@/lib/tweaks-config";
@@ -32,8 +33,9 @@ const showTweaks = process.env.NODE_ENV !== "production" || process.env.NEXT_PUB
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="hu" data-theme="light" data-density="compact" data-card="offset" data-anim="on" data-grain="off" suppressHydrationWarning>
+    <html lang="hu" data-theme="light" data-density="compact" data-card="plain" data-anim="on" data-grain="off" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {showTweaks && <script dangerouslySetInnerHTML={{ __html: tweaksInitScript() }} />}
       </head>
       <body>
