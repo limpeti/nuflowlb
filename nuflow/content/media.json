@@ -1,19 +1,5 @@
 [
   {
-    "id": "m1",
-    "type": "image",
-    "title": "Első sor, pogó előtt",
-    "tags": [
-      "koncert",
-      "fred-durst"
-    ],
-    "width": 960,
-    "height": 1200,
-    "src": "/images/media/m1.jpg",
-    "thumbnail": "/images/media/m1.jpg",
-    "alt": "Első sor, pogó előtt"
-  },
-  {
     "id": "m2",
     "type": "youtube",
     "title": "Klipelemzés: a piros sapka esztétikája",
