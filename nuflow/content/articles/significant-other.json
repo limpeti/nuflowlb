@@ -12,17 +12,16 @@
   ],
   "author": "NuFlow szerkesztőség",
   "publishedAt": "2026-12-18T09:00:00+01:00",
-  "updatedAt": "2026-12-18T09:00:00+01:00",
-  "readingTime": 7,
+  "updatedAt": "2026-12-20T11:07:57+01:00",
   "featured": true,
   "body": [
     {
       "type": "paragraph",
-      "text": "A kilencvenes évek végén a gitárzene két dolgot tanult meg egyszerre: hogy lehet groove-olni, és hogy lehet rappelni felette. A Limp Bizkit második lemeze ezt a két leckét egy hangos, szemtelen és bődületesen fülbemászó csomagba rakta össze."
+      "text": "Metál!!!! A kilencvenes évek végén a gitárzene két dolgot tanult meg egyszerre: hogy lehet groove-olni, és hogy lehet rappelni felette. A Limp Bizkit második lemeze ezt a két leckét egy hangos, szemtelen és bődületesen fülbemászó csomagba rakta össze."
     },
     {
       "type": "paragraph",
-      "text": "Ami a zenekar debütálásán még nyers ötletnek hatott, itt kiforrott hangzás lett: tömör, mély gitárok, levegős versszakok és refrének, amiket egy egész koncertterem visszakiabál."
+      "text": "Sáska utca.. Ami a zenekar debütálásán még nyers ötletnek hatott, itt kiforrott hangzás lett: tömör, mély gitárok, levegős versszakok és refrének, amiket egy egész koncertterem visszakiabál."
     },
     {
       "type": "heading",
@@ -30,12 +29,12 @@
     },
     {
       "type": "list",
-      "ordered": true,
       "items": [
         "Wes Borland gitárjátéka – furcsa hangolások, zajok és riffek, amik inkább textúrák, mint dallamok.",
         "A ritmusszekció – a basszus és a dob úgy lüktet, mintha egy hiphop-alap élőben szólna.",
         "A vendégek – a rap világa nem díszlet, hanem teljes jogú szereplő a dalokban."
-      ]
+      ],
+      "ordered": true
     },
     {
       "type": "quote",
@@ -45,11 +44,6 @@
     {
       "type": "heading",
       "text": "Nézd meg újra"
-    },
-    {
-      "type": "youtube",
-      "videoId": "VIDEO_ID",
-      "title": "Beágyazott videó helye"
     },
     {
       "type": "paragraph",
