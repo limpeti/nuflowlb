@@ -42,12 +42,6 @@
     "categoryId": "numetal"
   },
   {
-    "id": "eminem",
-    "name": "Eminem",
-    "slug": "eminem",
-    "categoryId": "rap"
-  },
-  {
     "id": "cypress-hill",
     "name": "Cypress Hill",
     "slug": "cypress-hill",

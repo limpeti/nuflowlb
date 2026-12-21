@@ -56,9 +56,7 @@
     "id": "m6",
     "type": "image",
     "title": "Turnéplakátok gyűjteménye",
-    "tags": [
-      "eminem"
-    ],
+    "tags": [],
     "width": 1200,
     "height": 900,
     "src": "/images/media/m6.jpg",
@@ -110,7 +108,6 @@
     "type": "image",
     "title": "Rap és rock egy színpadon",
     "tags": [
-      "eminem",
       "koncert"
     ],
     "width": 960,
