@@ -26,4 +26,13 @@ export const nav: NavItem[] = [
   { label: "Rólunk", href: "/rolunk", match: "/rolunk" },
 ];
 
-export const absoluteUrl = (path = "/") => `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
+/**
+ * Teljes URL. Az oldalak címe perjelre végződik (trailingSlash: true), különben a Google 308-as
+ * átirányítást kapna (sitemap, strukturált adat, megosztás). Fájloknál (pont van a végén: .jpg, .xml) nincs perjel.
+ */
+export const absoluteUrl = (path = "/") => {
+  let p = path.startsWith("/") ? path : `/${path}`;
+  const last = p.split("/").pop() ?? "";
+  if (!p.endsWith("/") && !last.includes(".")) p += "/";
+  return `${site.url}${p}`;
+};
