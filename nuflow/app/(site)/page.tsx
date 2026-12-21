@@ -8,7 +8,8 @@ import { getArticles, getCategories, getHeroArticles } from "@/lib/content";
 import { organizationLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata = pageMetadata({ title: site.title, description: site.description, path: "/" });
+// title.absolute: a gyökér layout "%s | NuFlow" sablonja itt nem kell, mert a cím már tartalmazza a márkanevet.
+export const metadata = { ...pageMetadata({ title: site.title, description: site.description, path: "/" }), title: { absolute: site.title } };
 
 export default async function HomePage() {
   const [categories, heroArticles, all] = await Promise.all([getCategories(), getHeroArticles(4), getArticles()]);
