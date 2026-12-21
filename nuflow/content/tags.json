@@ -70,5 +70,17 @@
     "name": "kollab",
     "slug": "kollab",
     "categoryId": "limpbizkit"
+  },
+  {
+    "id": "snoop-dogg",
+    "name": "snoop dogg",
+    "slug": "snoop-dogg",
+    "categoryId": "rap"
+  },
+  {
+    "id": "dropp",
+    "name": "dropp",
+    "slug": "dropp",
+    "categoryId": "rap"
   }
 ]
