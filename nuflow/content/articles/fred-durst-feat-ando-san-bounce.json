@@ -12,7 +12,7 @@
   ],
   "author": "NuFlow",
   "publishedAt": "2026-12-19T15:59:00+01:00",
-  "updatedAt": "2026-12-21T09:12:31+01:00",
+  "updatedAt": "2026-12-21T13:03:56+01:00",
   "featured": true,
   "body": [
     {
@@ -48,5 +48,6 @@
   "seo": {
     "metaTitle": "Fred Durst és Ando San közös dala",
     "metaDescription": "Fred Durst és Ando San közös dala, a Bounce kint van! Megnézzük, ki az a prog-hop gitáros, akit a Limp Bizkit frontembere felfedezett. (148 karakter)"
-  }
+  },
+  "pinned": true
 }
