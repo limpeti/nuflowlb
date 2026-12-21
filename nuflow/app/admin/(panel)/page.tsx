@@ -17,7 +17,7 @@ export default async function AdminArticlesPage() {
         <ArticleList
           articles={d.snap.articles.map(({ article: a }) => ({
             id: a.id, slug: a.slug, title: a.title, coverImage: a.coverImage, categoryId: a.categoryId,
-            publishedAt: a.publishedAt, featured: Boolean(a.featured), tagCount: a.tagIds.length,
+            publishedAt: a.publishedAt, featured: Boolean(a.featured), pinned: Boolean(a.pinned), tagCount: a.tagIds.length,
           }))}
           categories={d.snap.categories}
         />

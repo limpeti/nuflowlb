@@ -234,6 +234,13 @@ export function ArticleEditor({
               <input type="checkbox" className="adm-check" checked={draft.featured} onChange={(e) => set("featured", e.target.checked)} />
               Kiemelt cikk (a főoldali hero-ba kerül)
             </label>
+            <label className="flex min-h-11 items-start gap-2.5 text-[15px]">
+              <input type="checkbox" className="adm-check mt-0.5" checked={draft.pinned} onChange={(e) => set("pinned", e.target.checked)} />
+              <span>
+                Rögzítés a hero fő helyére
+                <span className="block text-[13px] text-muted">Egyszerre csak egy cikk lehet itt: mentéskor a korábban rögzített cikkről lekerül a jelölés.</span>
+              </span>
+            </label>
 
             <details className="adm-panel">
               <summary className="adm-label cursor-pointer">Keresőbeállítások (opcionális)</summary>

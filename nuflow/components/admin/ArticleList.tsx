@@ -9,7 +9,7 @@ import { adminSrc } from "./client";
 
 export type ArticleRow = {
   id: string; slug: string; title: string; coverImage: string; categoryId: string;
-  publishedAt: string; featured: boolean; tagCount: number;
+  publishedAt: string; featured: boolean; pinned: boolean; tagCount: number;
 };
 
 export function ArticleList({ articles, categories }: { articles: ArticleRow[]; categories: Category[] }) {
@@ -47,6 +47,7 @@ export function ArticleList({ articles, categories }: { articles: ArticleRow[]; 
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                   <div className="flex flex-wrap items-center gap-2">
                     {c && <Sticker category={c} />}
+                    {a.pinned && <span className="font-label text-[11px] font-bold text-text">■ FŐ CIKK (RÖGZÍTVE)</span>}
                     {a.featured && <span className="font-label text-[11px] font-bold text-muted">★ KIEMELT</span>}
                   </div>
                   <Link href={`/admin/cikkek/${a.id}`} className="head as-typed card__title text-[22px] leading-[1.05] hover:text-[var(--ttl-hover)]">{a.title}</Link>

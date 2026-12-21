@@ -18,6 +18,7 @@ export type ArticleDraft = {
   author: string;
   publishedAt: string;
   featured: boolean;
+  pinned: boolean;
   body: Block[];
   seo: { metaTitle: string; metaDescription: string };
 };
@@ -48,6 +49,7 @@ export function draftFromArticle(a: Article): ArticleDraft {
     author: a.author || DEFAULT_AUTHOR,
     publishedAt: a.publishedAt,
     featured: Boolean(a.featured),
+    pinned: Boolean(a.pinned),
     body: a.body,
     seo: { metaTitle: a.seo?.metaTitle ?? "", metaDescription: a.seo?.metaDescription ?? "" },
   };

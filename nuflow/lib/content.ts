@@ -58,12 +58,14 @@ export async function getArticleBySlug(slug: string) {
   return load().articles.find((a) => a.slug === slug) ?? null;
 }
 
-/** Kiemelt cikkek a hero-ba: előbb a featured jelölésűek, ha kevés, a legfrissebbekkel töltjük fel. */
+/** Kiemelt cikkek a hero-ba: elöl a rögzített fő cikk (ha van), utána a featured jelölésűek, ha kevés, a legfrissebbekkel töltjük fel. */
 export async function getHeroArticles(count = 4) {
   const all = load().articles;
-  const featured = all.filter((a) => a.featured);
-  const rest = all.filter((a) => !a.featured);
-  return [...featured, ...rest].slice(0, count);
+  const pinned = all.find((a) => a.pinned);
+  const rest = all.filter((a) => a !== pinned);
+  const featured = rest.filter((a) => a.featured);
+  const others = rest.filter((a) => !a.featured);
+  return [...(pinned ? [pinned] : []), ...featured, ...others].slice(0, count);
 }
 
 /** Kapcsolódó cikkek: közös tagek száma szerint, utána azonos kategória. */

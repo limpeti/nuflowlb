@@ -39,6 +39,8 @@ export type Article = {
   updatedAt?: string;
   readingTime?: number; // perc; ha hiányzik, a törzsből számoljuk
   featured?: boolean;
+  /** A hero fő (nagy) helyére rögzítve; egyszerre csak egy cikknél lehet igaz. */
+  pinned?: boolean;
   body: Block[];
   seo?: { metaTitle?: string; metaDescription?: string; ogImage?: string };
 };

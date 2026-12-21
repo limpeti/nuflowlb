@@ -13,7 +13,7 @@ export default async function NewArticlePage() {
   const initial: ArticleDraft = {
     slug: "", title: "", lead: "", coverImage: "", coverCaption: "",
     categoryId: snap.categories[0]?.id ?? "", tagIds: [], author: DEFAULT_AUTHOR,
-    publishedAt: budapestIso(), featured: false,
+    publishedAt: budapestIso(), featured: false, pinned: false,
     body: [{ type: "paragraph", text: "" }],
     seo: { metaTitle: "", metaDescription: "" },
   };

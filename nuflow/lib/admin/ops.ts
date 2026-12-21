@@ -166,9 +166,20 @@ export function buildSaveArticle(
     publishedAt,
     updatedAt: budapestIso(),
     featured: Boolean(d.featured),
+    pinned: d.pinned ? true : undefined, // hamisan kimarad a JSON-ból
     body,
     seo: { ...prev.seo, metaTitle, metaDescription },
   };
+
+  // Egyszerre csak egy rögzített fő cikk lehet: a többiről ugyanabban a commitban levesszük.
+  if (article.pinned) {
+    for (const x of others) {
+      if (!x.article.pinned) continue;
+      const { pinned: _p, ...rest } = x.article;
+      void _p;
+      changes.push({ path: x.path, content: toJson(rest) });
+    }
+  }
 
   const filePath = `content/articles/${slug}.json`;
   if (existing && existing.path !== filePath) changes.push({ path: existing.path, delete: true });

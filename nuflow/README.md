@@ -89,7 +89,7 @@ Az admin felületen egyszerűbb; kézzel így megy:
 1. Hozz létre egy fájlt: `content/articles/<slug>.json` (másold le egy meglévőt).
 2. A `slug` a cím alapján: `slugify("Fred Durst új lemezt jelentett be!")` → `fred-durst-uj-lemezt-jelentett-be`.
 3. Töltsd ki: `title`, `lead`, `coverImage` (16:9, ideálisan 1200×675), `categoryId`, `tagIds`, `publishedAt` (ISO dátum), `body`.
-4. `featured: true` → bekerülhet a hero-ba (a 4 legfrissebb kiemelt jelenik meg).
+4. `featured: true` → bekerülhet a hero-ba (a 4 legfrissebb kiemelt jelenik meg). `pinned: true` → ez a cikk áll a hero fő (nagy) helyén, a frissebbek a mellette lévő három helyre kerülnek; egyszerre csak egy cikk lehet rögzítve.
 5. A `body` blokkjai: `paragraph`, `heading`, `list` (`ordered`), `quote` (`cite`), `image` (`src`, `alt`, `caption`), `youtube` (`videoId` – a 11 karakteres azonosító).
 6. A `readingTime` elhagyható, ilyenkor a szövegből számoljuk.
 
