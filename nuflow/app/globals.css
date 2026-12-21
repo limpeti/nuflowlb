@@ -202,7 +202,10 @@ img { max-width: 100%; height: auto; }
 @media (min-width: 1024px) { .hero { grid-template-columns: 1.55fr 1fr; } }
 .side-thumb { width: 200px; }
 @media (min-width: 1024px) and (max-width: 1279px) { .side-thumb { width: 130px; } }
-@media (max-width: 767px) { .side-thumb { width: 104px; min-height: 104px; } }
+/* 1024 alatt (egyoszlopos hero) fix négyzet, felülre igazítva: ne nyúljon meg a kártya magasságával (magas, keskeny kép helyett). */
+@media (max-width: 1023px) { .side-thumb { width: 150px; height: 150px; min-height: 0; align-self: flex-start; } .side-lead { -webkit-line-clamp: 2; } }
+/* Telefonon (600 px alatt) kompakt lista: lead nélkül, kisebb cím, hogy a szöveg kb. a kép magasságáig érjen. */
+@media (max-width: 599px) { .side-thumb { width: 112px; height: 112px; } .side-lead { display: none; } .side-title { font-size: 19px; } }
 
 /* Megjelenés görgetéskor */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }

@@ -35,11 +35,11 @@ export function Hero({ main, side }: { main: CardData; side: CardData[] }) {
             </div>
             <div className="flex min-w-0 flex-col gap-[7px]">
               <span className="flex self-start"><Sticker category={a.category} /></span>
-              <h2 className="head as-typed card__title m-0 text-[22px] leading-[1.02]">
+              <h2 className="side-title head as-typed card__title m-0 text-[22px] leading-[1.02]">
                 <Link href={`/hirek/${a.slug}`} className="card__link">{a.title}</Link>
               </h2>
-              <p className="clamp-3 m-0 text-sm leading-snug text-muted">{a.lead}</p>
-              <p className="m-0 font-label text-xs text-muted">{formatDate(a.publishedAt)}&nbsp;&nbsp;·&nbsp;&nbsp;{a.readingTime} PERC</p>
+              <p className="side-lead clamp-3 m-0 text-sm leading-snug text-muted">{a.lead}</p>
+              <p className="m-0 whitespace-nowrap font-label text-xs text-muted">{formatDate(a.publishedAt)}&nbsp;&nbsp;·&nbsp;&nbsp;{a.readingTime} PERC</p>
             </div>
           </article>
         ))}
