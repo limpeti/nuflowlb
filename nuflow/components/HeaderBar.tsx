@@ -65,7 +65,7 @@ export function HeaderBar() {
               <Logo />
             </span>
             <span className="hidden max-w-[260px] border-l-2 border-chrome-line pl-3.5 font-grotesk text-[13px] leading-tight md:block">
-              <span className="block text-chrome-text">{site.tagline}</span>
+              <span className="block text-chrome-muted">{site.tagline}</span>
               <span className="block whitespace-nowrap text-chrome-muted">{site.subTagline}<FlowIcon size={15} /></span>
             </span>
           </Link>
