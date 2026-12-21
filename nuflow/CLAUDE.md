@@ -17,7 +17,7 @@ Magyar Limp Bizkit rajongói portál, nu metal és rap témákkal (nuflow.hu). A
 - **Slug:** mindig a `lib/slug.ts` `slugify` / `uniqueSlug` függvényével (magyar ékezetek: á→a, ő→o, ű→u …).
 - **Tartalom:** `content/categories.json`, `tags.json`, `media.json`, `articles/*.json`. Típusok: `lib/types.ts`. Kategória és tag bővítése kódmódosítás nélkül, csak JSON-nal kell hogy működjön.
 - **Menü:** `lib/site.ts` `nav` tömb. **Tweaks panel:** `lib/tweaks-config.ts` `TWEAKS` tömb (új beállítás = új elem). Élesben rejtett, csak `npm run dev` alatt látszik (vagy `NEXT_PUBLIC_SHOW_TWEAKS=true`).
-- **SEO:** `lib/seo.ts` (metaadat, Open Graph `hu_HU`, Twitter Card, JSON-LD: Organization/WebSite, NewsArticle, BreadcrumbList); `app/sitemap.ts`, `app/robots.ts`.
+- **SEO:** `lib/seo.ts` (metaadat, Open Graph `hu_HU`, Twitter Card, JSON-LD: Organization/WebSite, NewsArticle, BreadcrumbList); `app/sitemap.ts`, `app/robots.ts`. A cikk nélküli tag-oldalak noindex, follow-t kapnak, és kimaradnak a sitemapből (első cikkel automatikusan visszakerülnek). Az `absoluteUrl` oldalaknál perjelre végződik (trailingSlash).
 - **URL-ek:** `/` (Hírek), `/hirek/kategoria/[slug]`, `/hirek/tag/[slug]`, `/hirek/[slug]`, `/media`, `/rolunk`, `/admin` (robots tiltja, noindex).
 
 ## Design-szabályok (a felhasználóval kialakítva – ne térj el tőlük kérés nélkül)

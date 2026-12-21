@@ -14,7 +14,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const t = await getTagBySlug((await params).slug);
   if (!t) return {};
-  return pageMetadata({ title: `#${t.name}`, description: `${t.name} – hírek és cikkek a NuFlow-n.`, path: `/hirek/tag/${t.slug}` });
+  const meta = pageMetadata({ title: `#${t.name}`, description: `${t.name} – hírek és cikkek a NuFlow-n.`, path: `/hirek/tag/${t.slug}` });
+  // Cikk nélküli tag-oldal: ne indexelje a Google, amíg nincs rajta tartalom (a linkeket azért kövesse).
+  const empty = (await getArticles({ tagId: t.id })).length === 0;
+  return empty ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
 export default async function TagPage({ params }: Props) {
