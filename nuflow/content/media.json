@@ -52,18 +52,5 @@
     "src": "/images/media/m3.jpg",
     "thumbnail": "/images/media/m3.jpg",
     "alt": "Wes Borland festett arcai"
-  },
-  {
-    "id": "m4",
-    "type": "image",
-    "title": "Maszkok közelről",
-    "tags": [
-      "slipknot"
-    ],
-    "width": 900,
-    "height": 1200,
-    "src": "/images/media/m4.jpg",
-    "thumbnail": "/images/media/m4.jpg",
-    "alt": "Maszkok közelről"
   }
 ]
