@@ -11,7 +11,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://nuflow.hu").replace(/\/$/, ""),
   locale: "hu_HU",
   fbAppId: process.env.NEXT_PUBLIC_FB_APP_ID || "",
-  email: "", // [E-MAIL CÍM] – ide kerül a kapcsolattartó cím
+  email: "nuflow.stuff@gmail.com", // kapcsolattartó cím (lábléc, Rólunk, kapcsolati űrlap)
   social: {
     facebook: "https://facebook.com/", // [FB OLDAL]
     instagram: "https://instagram.com/", // [@INSTAGRAM]
