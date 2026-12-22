@@ -79,16 +79,5 @@
     "src": "VIDEO_ID",
     "thumbnail": "/images/media/m5.jpg",
     "alt": "Korn élő – rajongói felvétel"
-  },
-  {
-    "id": "m6",
-    "type": "image",
-    "title": "Turnéplakátok gyűjteménye",
-    "tags": [],
-    "width": 1200,
-    "height": 900,
-    "src": "/images/media/m6.jpg",
-    "thumbnail": "/images/media/m6.jpg",
-    "alt": "Turnéplakátok gyűjteménye"
   }
 ]
