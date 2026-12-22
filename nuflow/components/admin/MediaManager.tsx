@@ -62,7 +62,7 @@ export function MediaManager({ items, tags, categories }: { items: MediaItem[]; 
                       className="adm-btn adm-btn--sm adm-btn--danger"
                       disabled={busy}
                       aria-label={`${m.title} törlése`}
-                      onClick={() => window.confirm(`Biztosan törlöd a galériából?\n\n„${m.title}”\n\nA képfájl a repóban marad.`) && send({ action: "delete", id: m.id }, undefined, "Törölve")}
+                      onClick={() => window.confirm(`Biztosan törlöd a galériából?\n\n„${m.title}”\n\nA képfájl is törlődik, ha máshol nincs használva.`) && send({ action: "delete", id: m.id }, undefined, "Törölve")}
                     >
                       Törlés
                     </button>

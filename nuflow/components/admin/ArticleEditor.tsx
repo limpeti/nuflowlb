@@ -125,7 +125,7 @@ export function ArticleEditor({
   };
 
   const remove = async () => {
-    if (!id || !window.confirm(`Biztosan törlöd ezt a cikket?\n\n„${initial.title}”\n\nA képek a repóban maradnak.`)) return;
+    if (!id || !window.confirm(`Biztosan törlöd ezt a cikket?\n\n„${initial.title}”\n\nA cikk képei is törlődnek, kivéve amit máshol is használsz.`)) return;
     setBusy(true);
     try {
       const r = await adminFetch("/admin/api/articles/", { method: "DELETE", json: { id } });

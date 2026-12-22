@@ -25,7 +25,7 @@ Vercel beállítások:
 
 Cikk írása, szerkesztése és törlése; tagkezelés (új, átnevezés, kategória, cikkekhez rendelés, törlés); Média galéria (kép feltöltése, YouTube-videó, szerkesztés, törlés). Belépés egy jelszóval, csak egy admin van.
 
-**Működés:** a mentés a GitHub API-n keresztül EGY commitot készít a `main` ágra (a cikk JSON-ja, a képek és szükség esetén a `tags.json` együtt), utána a Vercel újraépít. A képeket a böngésző feltöltés előtt kicsinyíti (JPEG, legfeljebb 1920 px), és ilyenkor a metaadatok, például a GPS-hely is lekerülnek. Törléskor a képfájlok a repóban maradnak.
+**Működés:** a mentés a GitHub API-n keresztül EGY commitot készít a `main` ágra (a cikk JSON-ja, a képek és szükség esetén a `tags.json` együtt), utána a Vercel újraépít. A képeket a böngésző feltöltés előtt kicsinyíti (JPEG, legfeljebb 1920 px), és ilyenkor a metaadatok, például a GPS-hely is lekerülnek. Törléskor (és képcserénél) a már sehol nem használt képfájlok is törlődnek a repóból; a git-előzményekben megmaradnak.
 
 **Környezeti változók** (Vercelen Production; helyben `.env.local`, minta: `.env.example`):
 
