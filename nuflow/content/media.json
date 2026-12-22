@@ -101,19 +101,5 @@
     "src": "/images/media/m8.jpg",
     "thumbnail": "/images/media/m8.jpg",
     "alt": "Fesztiváltömeg naplementében"
-  },
-  {
-    "id": "m9",
-    "type": "youtube",
-    "title": "A legjobb nu metal klipek – válogatás",
-    "tags": [
-      "klip",
-      "fred-durst"
-    ],
-    "width": 1200,
-    "height": 675,
-    "src": "VIDEO_ID",
-    "thumbnail": "/images/media/m9.jpg",
-    "alt": "A legjobb nu metal klipek – válogatás"
   }
 ]
