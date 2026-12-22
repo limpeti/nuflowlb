@@ -58,9 +58,9 @@ A design forrása a Claude Design vásznon van; a tokenek a `app/globals.css` el
 
 ## Hátralévő tartalmi teendők
 
-- `lib/site.ts`: valódi e-mail cím, Facebook- és Instagram-link.
+- `lib/site.ts`: Facebook- és Instagram-link (az e-mail cím kész: nuflow.stuff@gmail.com; a Rólunk oldalon `CopyEmail` másolás gombbal).
 - `public/images/`: a generált helykitöltő képek cseréje valódi fotókra; a minta cikkek (`content/articles/`) cseréje vagy törlése.
-- A Rólunk oldal bemutatkozó szövegei (most `[…]` helykitöltők).
+- Az „Írj nekünk” űrlap most mailto-t nyit (nem megbízható, sokaknál nincs levelező): tervben Web3Forms-os valódi küldés.
 
 ## Keresés
 - `/kereses/?q=…` oldal, fejlécben nagyító gomb (mobilon is).
