@@ -76,18 +76,5 @@
     "src": "/images/media/m6.jpg",
     "thumbnail": "/images/media/m6.jpg",
     "alt": "Turnéplakátok gyűjteménye"
-  },
-  {
-    "id": "m7",
-    "type": "image",
-    "title": "Héthúros gitárok a backstage-ben",
-    "tags": [
-      "korn"
-    ],
-    "width": 800,
-    "height": 1200,
-    "src": "/images/media/m7.jpg",
-    "thumbnail": "/images/media/m7.jpg",
-    "alt": "Héthúros gitárok a backstage-ben"
   }
 ]
