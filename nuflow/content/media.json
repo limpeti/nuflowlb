@@ -28,19 +28,6 @@
     "alt": "wes borland koncert 2026"
   },
   {
-    "id": "m2",
-    "type": "youtube",
-    "title": "Klipelemzés: a piros sapka esztétikája",
-    "tags": [
-      "klip"
-    ],
-    "width": 1200,
-    "height": 675,
-    "src": "VIDEO_ID",
-    "thumbnail": "/images/media/m2.jpg",
-    "alt": "Klipelemzés: a piros sapka esztétikája"
-  },
-  {
     "id": "m3",
     "type": "image",
     "title": "Wes Borland festett arcai",
