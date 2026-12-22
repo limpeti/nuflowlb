@@ -19,7 +19,12 @@ export type Snapshot = {
   tags: Tag[];
   media: MediaItem[];
   articles: { path: string; article: Article }[];
+  /** Az admin által kezelt képmappák (/images/cikkek, /images/media) fájljai, "/images/..." alakban. */
+  images: string[];
 };
+
+/** Az admin által kezelt képmappák (a public/ alatt). Csak ezekből töröl képet. */
+export const IMAGE_DIRS = ["images/cikkek", "images/media"] as const;
 
 export class ConflictError extends Error {}
 /** A felhasználónak szóló hiba (rossz adat); a válasz 400-as lesz, az üzenet megjelenik az adminban. */
@@ -61,6 +66,13 @@ const localStore: Store = {
       tags: await read<Tag[]>("content/tags.json"),
       media: await read<MediaItem[]>("content/media.json"),
       articles: sortArticles(articles),
+      images: (
+        await Promise.all(
+          IMAGE_DIRS.map(async (d) =>
+            (await fs.readdir(path.join(/*turbopackIgnore: true*/ root, "public", d)).catch(() => [] as string[])).map((f) => `/${d}/${f}`),
+          ),
+        )
+      ).flat(),
     };
   },
   async commit(changes) {
@@ -125,17 +137,26 @@ function githubStore(gh: GH): Store {
       const ref = await api<{ object: { sha: string } }>(`/git/ref/heads/${encodeURIComponent(gh.branch)}`);
       const sha = ref.object.sha;
       const expr = (rel: string) => `${sha}:${full(rel)}`;
-      const query = `query($owner:String!,$name:String!,$cat:String!,$tags:String!,$media:String!,$dir:String!){
+      const query = `query($owner:String!,$name:String!,$cat:String!,$tags:String!,$media:String!,$dir:String!,$imgA:String!,$imgM:String!){
         repository(owner:$owner,name:$name){
           cat: object(expression:$cat){ ...B }
           tags: object(expression:$tags){ ...B }
           media: object(expression:$media){ ...B }
           dir: object(expression:$dir){ ... on Tree { entries { name type object { ...B } } } }
+          imgA: object(expression:$imgA){ ... on Tree { entries { name type } } }
+          imgM: object(expression:$imgM){ ... on Tree { entries { name type } } }
         }
       }
       fragment B on GitObject { ... on Blob { oid text isTruncated } }`;
       const gq = await api<{
-        data?: { repository: { cat: BlobNode; tags: BlobNode; media: BlobNode; dir: { entries: { name: string; type: string; object: BlobNode }[] } | null } };
+        data?: {
+          repository: {
+            cat: BlobNode; tags: BlobNode; media: BlobNode;
+            dir: { entries: { name: string; type: string; object: BlobNode }[] } | null;
+            imgA: { entries: { name: string; type: string }[] } | null;
+            imgM: { entries: { name: string; type: string }[] } | null;
+          };
+        };
         errors?: { message: string }[];
       }>("https://api.github.com/graphql", {
         method: "POST",
@@ -144,6 +165,7 @@ function githubStore(gh: GH): Store {
           variables: {
             owner: gh.owner, name: gh.name,
             cat: expr("content/categories.json"), tags: expr("content/tags.json"), media: expr("content/media.json"), dir: expr(ARTICLES_DIR),
+            imgA: expr(`public/${IMAGE_DIRS[0]}`), imgM: expr(`public/${IMAGE_DIRS[1]}`),
           },
         }),
       });
@@ -162,6 +184,9 @@ function githubStore(gh: GH): Store {
         tags: parse<Tag[]>(await blobText(r.tags, "content/tags.json"), "tags.json"),
         media: parse<MediaItem[]>(await blobText(r.media, "content/media.json"), "media.json"),
         articles: sortArticles(articles),
+        images: ([[IMAGE_DIRS[0], r.imgA], [IMAGE_DIRS[1], r.imgM]] as const).flatMap(([d, t]) =>
+          (t?.entries ?? []).filter((e) => e.type === "blob").map((e) => `/${d}/${e.name}`),
+        ),
       };
     },
 

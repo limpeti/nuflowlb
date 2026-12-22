@@ -41,6 +41,26 @@ function makeTag(name: string, categoryId: string | null, taken: Tag[], slug?: s
   return { id, name, slug: s, categoryId };
 }
 
+/* ======================= Képek takarítása ======================= */
+
+/** Egy cikk által használt képek (borító, képblokkok, megosztási kép). */
+function articleImages(a: Partial<Article>): string[] {
+  const body = Array.isArray(a.body) ? a.body : [];
+  return [a.coverImage, a.seo?.ogImage, ...body.map((b) => (b.type === "image" ? b.src : undefined))].filter((s): s is string => Boolean(s));
+}
+const mediaImages = (m: MediaItem) => [m.src, m.thumbnail].filter((s) => s.startsWith("/images/"));
+
+/**
+ * A már nem használt képek törlése (a felhasználó kérése: ne nőjön feleslegesen a repó).
+ * Csak az admin képmappáiból töröl, és csak azt, amire a módosítás után egyetlen cikk vagy médiaelem sem hivatkozik.
+ * A git-előzményekben a fájl megmarad, onnan visszahozható.
+ */
+function orphanDeletes(snap: Snapshot, candidates: string[], articles: Partial<Article>[], media: MediaItem[]): FileChange[] {
+  const used = new Set([...articles.flatMap(articleImages), ...media.flatMap(mediaImages)]);
+  const existing = new Set(snap.images);
+  return [...new Set(candidates)].filter((src) => existing.has(src) && !used.has(src)).map((src) => ({ path: `public${src}`, delete: true as const }));
+}
+
 /* ======================= Cikkek ======================= */
 
 function cleanBlocks(input: unknown, resolve: (src: string) => string): Block[] {
@@ -185,6 +205,9 @@ export function buildSaveArticle(
   if (existing && existing.path !== filePath) changes.push({ path: existing.path, delete: true });
   changes.push({ path: filePath, content: toJson(article) });
 
+  // Lecserélt / kivett képek törlése (pl. új borítókép után a régi)
+  if (existing) changes.push(...orphanDeletes(snap, articleImages(existing.article), [...others.map((x) => x.article), article], snap.media));
+
   return {
     changes,
     message: `${existing ? "Cikk módosítása" : "Új cikk"}: ${title}`,
@@ -195,8 +218,10 @@ export function buildSaveArticle(
 export function buildDeleteArticle(snap: Snapshot, id: string) {
   const ex = snap.articles.find((x) => x.article.id === id);
   if (!ex) throw new UserError("A cikk már nem létezik.");
-  // A képek a repóban maradnak (a Médiában vagy máshol is használva lehetnek).
-  return { changes: [{ path: ex.path, delete: true as const }], message: `Cikk törlése: ${ex.article.title}`, result: { id } };
+  // A cikk képei is törlődnek, kivéve amit más cikk vagy a Média is használ.
+  const rest = snap.articles.filter((x) => x !== ex).map((x) => x.article);
+  const changes: FileChange[] = [{ path: ex.path, delete: true }, ...orphanDeletes(snap, articleImages(ex.article), rest, snap.media)];
+  return { changes, message: `Cikk törlése: ${ex.article.title}`, result: { id } };
 }
 
 /* ======================= Tagek ======================= */
@@ -294,8 +319,11 @@ export function buildMedia(snap: Snapshot, p: MediaPayload, upload?: Upload) {
     case "delete": {
       const item = snap.media.find((m) => m.id === p.id);
       if (!item) throw new UserError("Ez az elem már nem létezik.");
-      // A képfájl a repóban marad.
-      return save(snap.media.filter((m) => m !== item), `Média törlése: ${item.title}`, item.id);
+      // A képfájl is törlődik, ha cikk nem használja.
+      const media = snap.media.filter((m) => m !== item);
+      const r = save(media, `Média törlése: ${item.title}`, item.id);
+      r.changes.push(...orphanDeletes(snap, mediaImages(item), snap.articles.map((x) => x.article), media));
+      return r;
     }
     default:
       throw new UserError("Ismeretlen művelet.");
