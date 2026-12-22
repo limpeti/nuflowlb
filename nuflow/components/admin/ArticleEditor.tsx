@@ -106,7 +106,7 @@ export function ArticleEditor({
       const up = uploads.get(key);
       if (!up) continue;
       size += up.blob.size;
-      form.append(`file:${key}`, up.blob, `${key}.jpg`);
+      form.append(`file:${key}`, up.blob, `${key}.${up.blob.type === "image/webp" ? "webp" : up.blob.type === "image/png" ? "png" : "jpg"}`);
     }
     if (size > MAX_REQUEST) return fail("Egyszerre túl sok új kép (kb. 4 MB felett). Ments el párat, aztán add hozzá a többit.");
 

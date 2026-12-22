@@ -21,7 +21,7 @@ export function MediaManager({ items, tags, categories }: { items: MediaItem[]; 
     try {
       const form = new FormData();
       form.append("data", JSON.stringify(payload));
-      if (file) form.append("file:image", file, "image.jpg");
+      if (file) form.append("file:image", file, file.type === "image/webp" ? "image.webp" : file.type === "image/png" ? "image.png" : "image.jpg");
       const r = await adminFetch("/admin/api/media/", { method: "POST", form });
       setStatus({ kind: "ok", text: savedMessage(r, okText), link: r.commitUrl });
       router.refresh();
@@ -137,7 +137,7 @@ function NewMedia({
           {kind === "image" ? (
             <>
               <FileButton label={img ? "Másik kép" : "Kép kiválasztása"} onFile={pick} disabled={busy} />
-              {img && <span className="font-label text-[11px] text-muted">{img.width} × {img.height} PX · {Math.round(img.blob.size / 1024)} KB</span>}
+              {img && <span className="font-label text-[11px] text-muted">{img.width} × {img.height} PX · {Math.round(img.blob.size / 1024)} KB{img.original ? " · EREDETI, TÖMÖRÍTÉS NÉLKÜL" : ""}</span>}
             </>
           ) : (
             <Field label="YouTube-link" hint={video && !vid ? <span className="font-bold text-[var(--danger)]">Ebből nem ismerhető fel a videó.</span> : undefined}>
