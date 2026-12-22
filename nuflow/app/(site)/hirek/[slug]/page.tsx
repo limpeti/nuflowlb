@@ -38,8 +38,10 @@ export default async function ArticlePage({ params }: Props) {
   const [related, fresh, categories] = await Promise.all([getRelatedArticles(a, 3), getArticles({ limit: 5 }), getCategories()]);
   const freshOther = fresh.filter((f) => f.id !== a.id).slice(0, 4);
   // Rövid morzsamenü: Home / kategória (a cím már ott van alatta, a Hírek = főoldal).
-  const crumbs: Crumb[] = [{ name: "Home", href: "/" }, ...(category ? [{ name: category.name, href: `/hirek/kategoria/${category.slug}` }] : [])];
-  const ldCrumbs: Crumb[] = [...crumbs, { name: a.title }];
+  const catCrumb: Crumb[] = category ? [{ name: category.name, href: `/hirek/kategoria/${category.slug}` }] : [];
+  // Látható morzsamenü: Hírek / Kategória (a felhasználó kérése; a Hírek maga a főoldal, ezért nincs külön "Home").
+  const crumbs: Crumb[] = [{ name: "Hírek", href: "/" }, ...catCrumb];
+  const ldCrumbs: Crumb[] = [{ name: "Home", href: "/" }, ...catCrumb, { name: a.title }];
   const url = absoluteUrl(`/hirek/${a.slug}`);
   const catOf = (id: string) => categories.find((c) => c.id === id);
 

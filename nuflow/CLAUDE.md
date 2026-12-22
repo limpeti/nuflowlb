@@ -34,7 +34,7 @@ A design forrása a Claude Design vásznon van; a tokenek a `app/globals.css` el
 - **Kategória-szűrő:** a hero fölött, a tagekkel együtt; NEM ragad. Görgetéskor csak a NUFLOW logósor marad fent (kompaktabb lesz).
 - **Méretek (alap):** kompakt rács, S méretű matricák, szűrőgombok és tagek.
 - **Tipográfia:** címsorok Anton, csupa nagybetű – KIVÉVE a cikkcímeket (kártyák, hero, cikkoldal), a cikk alcímeit és az idézeteket: ezek úgy jelennek meg, ahogy a szerző beírta (`.head.as-typed`, a felhasználó kérése); címkék/dátumok JetBrains Mono; folyószöveg Inter 17–18px; alcím Space Grotesk. A logó: NUFLOW, a „FLOW” akcentszínnel.
-- **Logó** minden oldalon a főoldalra visz. A morzsamenü a cikk, Média, Rólunk oldalon van (Home / …), a főoldalon és a kategórianézetben nincs.
+- **Logó** minden oldalon a főoldalra visz. A morzsamenü a cikkoldalon „Hírek / Kategória”, a Média és Rólunk oldalon „Home / …”, a főoldalon és a kategórianézetben nincs.
 - A felhasználó a „gagyi”, túldíszített megoldásokat nem szereti: inkább kevesebb, de tudatos elem.
 
 ## Minőségi elvárások
