@@ -1,5 +1,19 @@
 [
   {
+    "id": "m12",
+    "type": "youtube",
+    "title": "Limp Bizkit - Livin’ It Up &Riff (live at Almaty, 15.08.2025)",
+    "tags": [
+      "wes-borland",
+      "koncert"
+    ],
+    "width": 1200,
+    "height": 675,
+    "src": "MrRZCyFRGHk",
+    "thumbnail": "https://i.ytimg.com/vi/MrRZCyFRGHk/hqdefault.jpg",
+    "alt": "Limp Bizkit - Livin’ It Up &Riff (live at Almaty, 15.08.2025)"
+  },
+  {
     "id": "m11",
     "type": "image",
     "title": "Wes Borland - koncert 2026",
