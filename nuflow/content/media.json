@@ -41,18 +41,5 @@
     "src": "/images/media/wes-borland-koncert-2026-649974.jpg",
     "thumbnail": "/images/media/wes-borland-koncert-2026-649974.jpg",
     "alt": "wes borland koncert 2026"
-  },
-  {
-    "id": "m3",
-    "type": "image",
-    "title": "Wes Borland festett arcai",
-    "tags": [
-      "wes-borland"
-    ],
-    "width": 1200,
-    "height": 1200,
-    "src": "/images/media/m3.jpg",
-    "thumbnail": "/images/media/m3.jpg",
-    "alt": "Wes Borland festett arcai"
   }
 ]
