@@ -89,18 +89,5 @@
     "src": "/images/media/m7.jpg",
     "thumbnail": "/images/media/m7.jpg",
     "alt": "Héthúros gitárok a backstage-ben"
-  },
-  {
-    "id": "m8",
-    "type": "image",
-    "title": "Fesztiváltömeg naplementében",
-    "tags": [
-      "koncert"
-    ],
-    "width": 1200,
-    "height": 1200,
-    "src": "/images/media/m8.jpg",
-    "thumbnail": "/images/media/m8.jpg",
-    "alt": "Fesztiváltömeg naplementében"
   }
 ]
