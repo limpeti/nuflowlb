@@ -65,19 +65,5 @@
     "src": "/images/media/m4.jpg",
     "thumbnail": "/images/media/m4.jpg",
     "alt": "Maszkok közelről"
-  },
-  {
-    "id": "m5",
-    "type": "youtube",
-    "title": "Korn élő – rajongói felvétel",
-    "tags": [
-      "koncert",
-      "korn"
-    ],
-    "width": 1200,
-    "height": 675,
-    "src": "VIDEO_ID",
-    "thumbnail": "/images/media/m5.jpg",
-    "alt": "Korn élő – rajongói felvétel"
   }
 ]
