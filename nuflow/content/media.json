@@ -115,18 +115,5 @@
     "src": "VIDEO_ID",
     "thumbnail": "/images/media/m9.jpg",
     "alt": "A legjobb nu metal klipek – válogatás"
-  },
-  {
-    "id": "m10",
-    "type": "image",
-    "title": "Rap és rock egy színpadon",
-    "tags": [
-      "koncert"
-    ],
-    "width": 960,
-    "height": 1200,
-    "src": "/images/media/m10.jpg",
-    "thumbnail": "/images/media/m10.jpg",
-    "alt": "Rap és rock egy színpadon"
   }
 ]
