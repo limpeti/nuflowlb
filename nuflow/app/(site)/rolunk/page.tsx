@@ -25,7 +25,7 @@ export default async function AboutPage() {
           <p className="m-0 text-muted">Van egy kis hiányérzetünk a Limp Bizkit együttessel kapcsolatos hazai hírek terén. A nagyobbakat közlik a magyar portálok, de rengeteg kisebb újdonság van, amit csak külföldi oldalakon lehet elérni. Gondoltuk, összedobunk egy weboldalt, ahol ezeket magyarul, egy helyen hozzuk le, kicsit frissebb, mai formában, mint a 2000-es évekbeli fan oldalak.</p>
           <p className="m-0 text-muted">Láthatóan világszerte nagyot megy a banda: telt házas stadionkoncertek, fesztiválok headliner fellépői, és a fiatalok is újra felfedezték maguknak. Ki gondolta volna? Persze nincs már meg az a régi nyers őrület, de ez a korral járó természetes átalakulás. A végső lökést a Budapest Aréna-koncert bejelentése adta meg, amitől nagyon flowba jöttünk :)</p>
           <p className="m-0 text-muted">Az oldal fő vonala a Limp Bizkit, de nem akarjuk teljesen bekorlátozni magunkat. Más nu metal bandákat is szeretünk, ezért velük is foglalkozunk. Mivel a nu metal kevert műfaj, úgy gondoltuk, hogy rap/hiphop témában is hozunk újdonságokat, amit szintén nagyon kedvelünk.</p>
-          <p className="m-0 text-2xl font-medium leading-snug">Get the fck up :)</p>
+          <p className="m-0 text-2xl font-medium leading-snug">Get the fck up 🤘</p>
           <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
             {categories.map((c) => (
               <div key={c.id} className="bg-surface p-[18px]" style={{ borderTop: `4px solid ${c.color}` }}>
