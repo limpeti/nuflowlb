@@ -21,7 +21,7 @@ export default async function AboutPage() {
       </section>
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_1fr]">
         <div className="flex max-w-[680px] flex-col gap-5 text-lg">
-          <p className="m-0 text-2xl font-medium leading-snug">2026 van, és még nem halt ki a nu metal műfaj. Sőt, lassan olyan érzésünk van, mintha a második virágkorát élné.</p>
+          <p className="m-0 text-2xl font-medium leading-snug">2026 van, és még nem halt ki a nu metal műfaj. Sőt, már-már olyan érzésünk van, mintha a második virágkorát élné.</p>
           <p className="m-0 text-muted">Van egy kis hiányérzetünk a Limp Bizkit együttessel kapcsolatos hazai hírek terén. A nagyobbakat közlik a magyar portálok, de rengeteg kisebb újdonság van, amit csak külföldi oldalakon lehet elérni. Gondoltuk, összedobunk egy weboldalt, ahol ezeket magyarul, egy helyen hozzuk le, kicsit frissebb, mai formában, mint a 2000-es évekbeli fan oldalak.</p>
           <p className="m-0 text-muted">Láthatóan világszerte nagyot megy a banda: telt házas stadionkoncertek, fesztiválok headliner fellépői, és a fiatalok is újra felfedezték maguknak. Ki gondolta volna? Persze nincs már meg az a régi nyers őrület, de ez a korral járó természetes átalakulás. A végső lökést a Budapest Aréna-koncert bejelentése adta meg, amitől nagyon flowba jöttünk :)</p>
           <p className="m-0 text-muted">Az oldal fő vonala a Limp Bizkit, de nem akarjuk teljesen bekorlátozni magunkat. Más nu metal bandákat is szeretünk, ezért velük is foglalkozunk. Mivel a nu metal kevert műfaj, úgy gondoltuk, hogy rap/hiphop témában is hozunk újdonságokat, amit szintén nagyon kedvelünk.</p>
