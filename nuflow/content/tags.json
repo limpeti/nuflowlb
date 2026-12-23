@@ -15,7 +15,7 @@
     "id": "koncert",
     "name": "Koncert",
     "slug": "koncert",
-    "categoryId": "limpbizkit"
+    "categoryId": null
   },
   {
     "id": "slipknot",
