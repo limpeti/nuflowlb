@@ -70,5 +70,11 @@
     "name": "drop",
     "slug": "drop",
     "categoryId": "rap"
+  },
+  {
+    "id": "the-game",
+    "name": "The Game",
+    "slug": "the-game",
+    "categoryId": "rap"
   }
 ]
