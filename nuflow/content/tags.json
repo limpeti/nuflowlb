@@ -76,5 +76,11 @@
     "name": "The Game",
     "slug": "the-game",
     "categoryId": "rap"
+  },
+  {
+    "id": "koncert-rap",
+    "name": "rap koncert",
+    "slug": "koncert-rap",
+    "categoryId": "rap"
   }
 ]
