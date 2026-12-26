@@ -82,5 +82,11 @@
     "name": "rap koncert",
     "slug": "koncert-rap",
     "categoryId": "rap"
+  },
+  {
+    "id": "wargasm",
+    "name": "WARGASM",
+    "slug": "wargasm",
+    "categoryId": "numetal"
   }
 ]
