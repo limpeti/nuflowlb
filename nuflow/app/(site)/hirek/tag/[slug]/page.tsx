@@ -25,6 +25,6 @@ export default async function TagPage({ params }: Props) {
   if (!tag || !tag.categoryId) notFound();
   const category = await getCategoryById(tag.categoryId);
   if (!category) notFound();
-  const [categories, tags, articles] = await Promise.all([getCategories(), getTagsByCategory(category.id), getArticles({ tagId: tag.id })]);
+  const [categories, tags, articles] = await Promise.all([getCategories(), getTagsByCategory(category.id, { keep: tag.id }), getArticles({ tagId: tag.id })]);
   return <CategoryView categories={categories} category={category} tags={tags} activeTag={tag} cards={await toCards(articles)} />;
 }

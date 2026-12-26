@@ -44,8 +44,13 @@ export async function getTags(): Promise<Tag[]> {
 export async function getTagBySlug(slug: string) {
   return load().tags.find((t) => t.slug === slug) ?? null;
 }
-export async function getTagsByCategory(categoryId: string) {
-  return load().tags.filter((t) => t.categoryId === categoryId);
+/**
+ * Egy kategória tagjei a szűrősorhoz. Alapból csak azok, amelyekhez van legalább egy cikk (a felhasználó kérése:
+ * ne vigyen gomb üres oldalra); a `keep` tag (az éppen megnyitott tag-oldal) akkor is benne marad, ha üres.
+ */
+export async function getTagsByCategory(categoryId: string, opts: { keep?: string } = {}) {
+  const { tags, articles } = load();
+  return tags.filter((t) => t.categoryId === categoryId && (t.id === opts.keep || articles.some((a) => a.tagIds.includes(t.id))));
 }
 
 export async function getArticles(opts: { categoryId?: string; tagId?: string; limit?: number } = {}) {
