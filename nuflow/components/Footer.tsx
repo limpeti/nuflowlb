@@ -15,8 +15,8 @@ export function Footer() {
             <Logo />
           </Link>
           <p className="m-0 text-chrome-muted">
-            Hangos, nyers, magyarul. Limp Bizkit, Nu metal és Rap.<br />
-            Amitől igazán flowba jövünk
+            Friss, hangos, nyers. Limp Bizkit, Nu metal és Rap.<br />
+            Amitől igazán flow-ba jövünk
             <FlowIcon />
           </p>
         </div>
