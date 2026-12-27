@@ -9,6 +9,7 @@ Magyar Limp Bizkit rajongói portál, nu metal és rap témákkal (nuflow.hu). A
 - Fontok helyben, `@fontsource` csomagokból (`app/layout.tsx`), nem `next/font/google`.
 - `npm run dev` · `npm run build` (kimenet: `out/`) · `npm run lint` (= `tsc --noEmit`).
 - Környezeti változók: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_FB_APP_ID`, az adminhoz `ADMIN_PASSWORD`, `SESSION_SECRET`, `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_BRANCH`, `GITHUB_DIR`, az „Írj nekünk” űrlaphoz `NEXT_PUBLIC_WEB3FORMS_KEY` (lásd `.env.example`). Az űrlap (`components/ContactForm.tsx`) a Web3Forms API-n küld a nuflow.stuff@gmail.com címre, `botcheck` spamcsapdával; kulcs nélkül mailto-ra esik vissza.
+- **Látogatottság:** Vercel Web Analytics (`<Analytics />` az `app/(site)/layout.tsx`-ben, süti nélkül, hozzájárulás nem kell; a Vercel Analytics fülén kell bekapcsolni). Tervben: GA4 + visszafogott süti-hozzájárulási sáv (GDPR); a kettő együtt fut, a Vercel a valós összlétszám, a GA4 a részletek.
 - Útvonal-csoportok: a nyilvános oldalak az `app/(site)/` alatt vannak (keretük: `components/SiteChrome.tsx`), a gyökér `app/layout.tsx` csak a html/body + fontok + előtöltő szkriptek.
 
 ## Felépítés – a lényeg
