@@ -39,8 +39,8 @@ export default async function AboutPage() {
           <div className="flex flex-col gap-3 bg-surface p-6" style={{ boxShadow: "7px 7px 0 var(--accent)" }}>
             <h2 className="head m-0 text-[32px]">Elérhetőség</h2>
             {site.email ? <CopyEmail email={site.email} /> : <span className={row}><span>E-mail</span><span>[E-MAIL CÍM]</span></span>}
-            <a href={site.social.facebook} className={row} target="_blank" rel="noopener"><span>Facebook</span><span>[FB OLDAL] ↗</span></a>
-            <a href={site.social.instagram} className={`${row} border-b-0`} target="_blank" rel="noopener"><span>Instagram</span><span>[@INSTAGRAM] ↗</span></a>
+            <a href={site.social.facebook} className={site.social.instagram ? row : `${row} border-b-0`} target="_blank" rel="noopener"><span>Facebook</span><span>facebook.com/nuflow.hu ↗</span></a>
+            {site.social.instagram && <a href={site.social.instagram} className={`${row} border-b-0`} target="_blank" rel="noopener"><span>Instagram</span><span>{site.social.instagram.replace(/^https?:\/\/(www\.)?/, "")} ↗</span></a>}
           </div>
           <ContactForm email={site.email} />
         </aside>

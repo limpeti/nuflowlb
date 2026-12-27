@@ -46,7 +46,7 @@ export function articleMetadata(a: Article, category: Category | null, tags: Tag
 
 export function organizationLd() {
   return [
-    { "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, logo: absoluteUrl(site.ogImage), sameAs: Object.values(site.social) },
+    { "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, logo: absoluteUrl(site.ogImage), sameAs: Object.values(site.social).filter(Boolean) },
     { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url, inLanguage: "hu-HU", description: site.description },
   ];
 }

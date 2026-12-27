@@ -27,7 +27,7 @@ export function Footer() {
             <div className="flex gap-2.5 md:flex-col md:gap-3.5">
               <a href={site.email ? `mailto:${site.email}` : "/rolunk"} className={row} aria-label={`E-mail: ${site.email || "írj nekünk"}`}><MailIcon /><span className="hidden md:inline">{site.email || "[E-MAIL CÍM]"}</span></a>
               <a href={site.social.facebook} className={row} rel="noopener" target="_blank" aria-label="NuFlow a Facebookon"><FacebookIcon size={17} /><span className="hidden md:inline">Facebook</span></a>
-              <a href={site.social.instagram} className={row} rel="noopener" target="_blank" aria-label="NuFlow az Instagramon"><InstagramIcon size={17} /><span className="hidden md:inline">Instagram</span></a>
+              {site.social.instagram && <a href={site.social.instagram} className={row} rel="noopener" target="_blank" aria-label="NuFlow az Instagramon"><InstagramIcon size={17} /><span className="hidden md:inline">Instagram</span></a>}
             </div>
           </div>
         </div>

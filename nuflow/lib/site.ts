@@ -13,8 +13,8 @@ export const site = {
   fbAppId: process.env.NEXT_PUBLIC_FB_APP_ID || "",
   email: "nuflow.stuff@gmail.com", // kapcsolattartó cím (lábléc, Rólunk, kapcsolati űrlap)
   social: {
-    facebook: "https://facebook.com/", // [FB OLDAL]
-    instagram: "https://instagram.com/", // [@INSTAGRAM]
+    facebook: "https://www.facebook.com/nuflow.hu",
+    instagram: "", // üres = rejtve (lábléc, Rólunk, SEO); ide jön majd az Instagram-oldal címe
   },
   ogImage: "/og-default.jpg",
 };
