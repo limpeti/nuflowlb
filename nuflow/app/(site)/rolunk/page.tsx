@@ -21,11 +21,11 @@ export default async function AboutPage() {
       </section>
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_1fr]">
         <div className="flex max-w-[680px] flex-col gap-5 text-lg">
-          <p className="m-0 text-2xl font-medium leading-snug">2026 van, és még nem halt ki a nu metal műfaj. Sőt, már-már olyan érzésünk van, mintha újra a fénykorát élné világszerte.</p>
+          <p className="m-0 text-2xl font-medium leading-snug">2027 van, és még nem halt ki a nu metal műfaj. Sőt, már-már olyan érzésünk van, mintha újra a fénykorát élné világszerte.</p>
           <p className="m-0 text-muted">Nekünk, mint őskori Limp Bizkit rajongóknak van egy kis hiányérzetünk a hazai hírfolyamokkal kapcsolatban. A nagyobb tőrténéseket közlik a magyar portálok, de sok újdonság van, amit csak külföldi fan csoportokból lehet begyűjteni. Gondoltuk, összedobunk egy weboldalt, ahol ezeket magyarul, egy helyen hozzuk le, kicsit frissebb, mai formában, mint a 2000-es évekbeli fan oldalak.</p>
-          <p className="m-0 text-muted">Láthatóan most nagyon forró a banda: telt házas stadionkoncertek, legnagyobb fesztiválok headliner fellépői, és a fiatalok is újra felfedezték maguknak. Ki gondolta volna? Persze nincs már meg az a régi nyers őrület, de ez a korral járó természetes átalakulás. A végső lökést a Budapest Aréna-koncert bejelentése adta meg.</p>
-          <p className="m-0 text-muted">A kezdet: az oldal fő vonala a Limp Bizkit, de nem akarjuk teljesen lekorlátozni magunkat. Más nu metal bandákat is szeretünk, ezért érintőlegesen velük is foglalkozunk. Mivel a nu metal kevert műfaj, úgy gondoltuk, hogy rap/hiphop témában is hozunk újdonságokat. És nincs kizárva, hogy megszólalunk más témákkal kapcsolatban is (Off topic). Minden, amitől flowba jövünk!</p>
-          <p className="m-0 text-2xl font-medium leading-snug">Get the fck up 🤘</p>
+          <p className="m-0 text-muted">Láthatóan most nagyon forró a banda: telt házas stadionkoncertek, legnagyobb fesztiválok headlinerei, és a fiatalok is újra felfedezték maguknak. Ki gondolta volna? Persze nincs már meg az a régi nyers őrület, de ez a korral járó természetes átalakulás. A végső lökést a Budapest Aréna-koncert bejelentése adta meg.</p>
+          <p className="m-0 text-muted">A kezdet: az oldal fő vonala a Limp Bizkit, de nem akarjuk teljesen lekorlátozni magunkat. Más nu metal bandákat is szeretünk, ezért érintőlegesen velük is foglalkozunk. Mivel a nu metal kevert műfaj, ezért rap/hiphop témában is hozunk újdonságokat. És nincs kizárva, hogy megszólalunk más témákkal kapcsolatban is (off topic).</p>
+          <p className="m-0 text-2xl font-medium leading-snug">Minden, ami új és flow-ba hoz! 🤘</p>
           <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
             {categories.map((c) => (
               <div key={c.id} className="bg-surface p-[18px]" style={{ borderTop: `4px solid ${c.color}` }}>
