@@ -3,9 +3,9 @@
 export const site = {
   name: "NuFlow",
   // A főoldal címe (Google-találat, böngészőfül, megosztás). A márkanév már benne van, ezért nem kap "| NuFlow" utótagot.
-  title: "Nuflow - limp bizkit, nu metal és rap hírek magyarul", // a felhasználó kérésére pontosan így írva
+  title: "NuFlow - limp bizkit, nu metal és rap hírek magyarul", // a felhasználó kérésére pontosan így írva
   tagline: "Limp Bizkit | Nu metal | Rap",
-  subTagline: "Amitől igazán flowba jövünk",
+  subTagline: "Amitől igazán flow-ba jövünk",
   description:
     "Magyar Limp Bizkit rajongói portál: hírek, lemezek, koncertek, nu metal és rap – magyarul, rajongóktól rajongóknak.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://nuflow.hu").replace(/\/$/, ""),
