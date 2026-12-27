@@ -8,7 +8,7 @@ Magyar Limp Bizkit rajongói portál, nu metal és rap témákkal (nuflow.hu). A
 - Vercelen fut, GitHubról épül (Root Directory: `nuflow`). NINCS `output: "export"`: a nyilvános oldalak SSG-vel statikusak (`generateStaticParams`, `dynamicParams = false`), csak az `/admin` fut szerveren. `trailingSlash: true`, `images.unoptimized`.
 - Fontok helyben, `@fontsource` csomagokból (`app/layout.tsx`), nem `next/font/google`.
 - `npm run dev` · `npm run build` (kimenet: `out/`) · `npm run lint` (= `tsc --noEmit`).
-- Környezeti változók: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_FB_APP_ID`, az adminhoz `ADMIN_PASSWORD`, `SESSION_SECRET`, `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_BRANCH`, `GITHUB_DIR` (lásd `.env.example`).
+- Környezeti változók: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_FB_APP_ID`, az adminhoz `ADMIN_PASSWORD`, `SESSION_SECRET`, `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_BRANCH`, `GITHUB_DIR`, az „Írj nekünk” űrlaphoz `NEXT_PUBLIC_WEB3FORMS_KEY` (lásd `.env.example`). Az űrlap (`components/ContactForm.tsx`) a Web3Forms API-n küld a nuflow.stuff@gmail.com címre, `botcheck` spamcsapdával; kulcs nélkül mailto-ra esik vissza.
 - Útvonal-csoportok: a nyilvános oldalak az `app/(site)/` alatt vannak (keretük: `components/SiteChrome.tsx`), a gyökér `app/layout.tsx` csak a html/body + fontok + előtöltő szkriptek.
 
 ## Felépítés – a lényeg
@@ -61,7 +61,6 @@ A design forrása a Claude Design vásznon van; a tokenek a `app/globals.css` el
 
 - `lib/site.ts`: Facebook- és Instagram-link (az e-mail cím kész: nuflow.stuff@gmail.com; a Rólunk oldalon `CopyEmail` másolás gombbal).
 - `public/images/`: a generált helykitöltő képek cseréje valódi fotókra; a minta cikkek (`content/articles/`) cseréje vagy törlése.
-- Az „Írj nekünk” űrlap most mailto-t nyit (nem megbízható, sokaknál nincs levelező): tervben Web3Forms-os valódi küldés.
 
 ## Keresés
 - `/kereses/?q=…` oldal, fejlécben nagyító gomb (mobilon is).
