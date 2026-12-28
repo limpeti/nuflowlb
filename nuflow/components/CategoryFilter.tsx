@@ -20,7 +20,7 @@ export function CategoryFilter({
   className?: string;
 }) {
   const items = [{ id: "all", name: "Mind", href: "/", color: "var(--accent)", active: !activeCategory }].concat(
-    categories.map((c) => ({ id: c.id, name: c.name, href: `/hirek/kategoria/${c.slug}`, color: c.color, active: activeCategory?.id === c.id })),
+    categories.map((c) => ({ id: c.id, name: c.navName || c.name, href: `/hirek/kategoria/${c.slug}`, color: c.color, active: activeCategory?.id === c.id })),
   );
   return (
     <div className={`${className} flex flex-col gap-3 border-b-[3px] border-text pb-4`}>

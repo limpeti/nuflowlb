@@ -7,6 +7,14 @@ export type Category = {
   /** CSS-szín, pl. "var(--cat-lb)" – a tokenekből jön, így a Tweaks panel is átszínezi */
   color: string;
   order: number;
+  /** Opcionális becenév a kategória-menüben (pl. "NuStuff"); ha nincs, a name látszik. */
+  navName?: string;
+  /** Opcionális nagy cím a kategóriaoldalon és a morzsamenüben (pl. "NuStuff – Limp Bizkit"); ha nincs, a name. */
+  heading?: string;
+  /** Opcionális kis alcím a kategóriaoldal nagy címe alatt. */
+  subtitle?: string;
+  /** Opcionális Google-leírás (meta description) a kategóriaoldalhoz; ha nincs, az általános szöveg. */
+  seoDescription?: string;
 };
 
 export type Tag = {

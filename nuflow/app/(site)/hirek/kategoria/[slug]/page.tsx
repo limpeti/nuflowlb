@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const c = await getCategoryBySlug((await params).slug);
   if (!c) return {};
-  return pageMetadata({ title: `${c.name} hírek`, description: `${c.name} hírek, cikkek és érdekességek magyarul a NuFlow-n.`, path: `/hirek/kategoria/${c.slug}` });
+  return pageMetadata({ title: `${c.heading || c.name} hírek`, description: c.seoDescription || `${c.name} hírek, cikkek és érdekességek magyarul a NuFlow-n.`, path: `/hirek/kategoria/${c.slug}` });
 }
 
 export default async function CategoryPage({ params }: Props) {

@@ -4,7 +4,11 @@
     "name": "Limp Bizkit",
     "slug": "limpbizkit",
     "color": "var(--cat-lb)",
-    "order": 1
+    "order": 1,
+    "navName": "NuStuff",
+    "heading": "NuStuff – Limp Bizkit",
+    "subtitle": "Everything about Limp Bizkit",
+    "seoDescription": "NuStuff – minden, ami Limp Bizkit: hírek, cikkek és érdekességek magyarul a NuFlow-n."
   },
   {
     "id": "numetal",
